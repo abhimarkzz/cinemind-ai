@@ -23,7 +23,13 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Deploy to Vercel
+## Live site
+
+**GitHub Pages:** [https://abhimarkzz.github.io/cinemind-ai/](https://abhimarkzz.github.io/cinemind-ai/)
+
+Deployed automatically on every push to `main` via GitHub Actions.
+
+## Deploy to Vercel (optional)
 
 ### Option 1: Vercel CLI
 
