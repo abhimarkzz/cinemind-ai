@@ -1,6 +1,6 @@
 export function Footer() {
   return (
-    <footer className="bg-surface-container-lowest w-full py-stack-lg border-t border-white/5 flex flex-col items-center gap-stack-md px-content-margin">
+    <footer className="bg-surface-container-lowest w-full py-stack-lg border-t border-white/5 flex flex-col items-center gap-stack-md px-4 md:px-content-margin mb-20 md:mb-0">
       <div className="font-sora text-headline-md text-on-surface font-bold tracking-tighter">
         CineMind AI
       </div>

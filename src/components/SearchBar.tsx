@@ -10,7 +10,7 @@ export function SearchBar({ placeholder }: { placeholder?: string }) {
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (query.trim()) {
-      router.push(`/discover?q=${encodeURIComponent(query.trim())}`);
+      router.push(`/discover/?q=${encodeURIComponent(query.trim())}`);
     }
   }
 

@@ -2,35 +2,59 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 const links = [
+  { href: "/", label: "Home" },
   { href: "/discover", label: "Discover" },
   { href: "/copilot", label: "AI Copilot" },
   { href: "/dashboard", label: "Watchlist" },
 ];
 
+function normalizePath(path: string) {
+  if (path === "/") return "/";
+  return path.replace(/\/$/, "");
+}
+
 export function Navbar() {
-  const pathname = usePathname();
+  const pathname = normalizePath(usePathname());
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <nav className="bg-surface/80 backdrop-blur-xl sticky top-0 z-50 shadow-[0_0_40px_rgba(208,188,255,0.1)] flex justify-between items-center w-full px-content-margin h-20">
+    <nav
+      className={`sticky top-0 z-50 flex justify-between items-center w-full px-4 md:px-content-margin h-16 md:h-20 transition-all duration-300 border-b ${
+        scrolled
+          ? "bg-surface/95 backdrop-blur-xl shadow-[0_0_40px_rgba(208,188,255,0.12)] border-white/10"
+          : "bg-surface/60 backdrop-blur-md border-transparent"
+      }`}
+    >
       <div className="flex items-center gap-stack-lg">
         <Link
           href="/"
-          className="font-sora text-headline-md font-bold text-primary tracking-tighter"
+          className="font-sora text-xl md:text-headline-md font-bold text-primary tracking-tighter flex items-center gap-2"
         >
+          <span className="material-symbols-outlined text-[28px] hidden sm:block">movie_filter</span>
           CineMind AI
         </Link>
-        <div className="hidden md:flex gap-stack-md ml-8">
+        <div className="hidden md:flex gap-stack-md ml-4">
           {links.map(({ href, label }) => {
-            const active = pathname === href;
+            const active =
+              href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(normalizePath(href));
             return (
               <Link
                 key={href}
                 href={href}
-                className={`font-inter text-body-md transition-all duration-300 hover:bg-white/5 px-1 pb-1 ${
+                className={`font-inter text-body-md transition-all duration-300 hover:bg-white/5 px-2 py-1 rounded-lg ${
                   active
-                    ? "text-primary border-b-2 border-primary"
+                    ? "text-primary bg-primary/10"
                     : "text-on-surface-variant hover:text-on-surface"
                 }`}
               >
@@ -40,24 +64,17 @@ export function Navbar() {
           })}
         </div>
       </div>
-      <div className="flex items-center gap-stack-md">
-        <button
-          type="button"
-          aria-label="Notifications"
-          className="text-on-surface-variant hover:text-on-surface transition-colors hover:bg-white/5 p-2 rounded-full"
+      <div className="flex items-center gap-2 md:gap-stack-md">
+        <Link
+          href="/copilot"
+          className="hidden sm:flex items-center gap-1.5 glass-panel bg-primary/10 text-primary px-4 py-2 rounded-full border border-primary/20 hover:bg-primary/20 transition-colors font-inter text-body-md"
         >
-          <span className="material-symbols-outlined">notifications</span>
-        </button>
-        <button
-          type="button"
-          aria-label="Toggle theme"
-          className="text-on-surface-variant hover:text-on-surface transition-colors hover:bg-white/5 p-2 rounded-full"
-        >
-          <span className="material-symbols-outlined">contrast</span>
-        </button>
+          <span className="material-symbols-outlined text-[18px]">psychology</span>
+          Ask AI
+        </Link>
         <Link
           href="/dashboard"
-          className="w-10 h-10 rounded-full overflow-hidden border border-outline-variant hover:opacity-90 transition-opacity"
+          className="w-9 h-9 md:w-10 md:h-10 rounded-full overflow-hidden border-2 border-primary/30 hover:border-primary/60 transition-colors"
         >
           <img
             alt="User profile"

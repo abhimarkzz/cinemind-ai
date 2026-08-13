@@ -1,30 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { MovieCard } from "@/components/MovieCard";
+import { useWatchlist } from "@/lib/watchlist";
 import { movies } from "@/lib/movies";
 
 export default function DashboardPage() {
-  const [watchlist, setWatchlist] = useState<string[]>([
-    "interstellar",
-    "dune",
-    "inception",
-  ]);
+  const { watchlist, toggle, has } = useWatchlist();
 
   const watchlistMovies = movies.filter((m) => watchlist.includes(m.id));
   const watched = movies.filter((m) => !watchlist.includes(m.id));
-
-  function toggleWatchlist(id: string) {
-    setWatchlist((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-    );
-  }
+  const avgMatch =
+    watchlistMovies.length > 0
+      ? Math.round(
+          watchlistMovies.reduce((sum, m) => sum + m.match, 0) / watchlistMovies.length
+        )
+      : 0;
 
   return (
-    <main className="w-full px-content-margin py-stack-lg max-w-7xl mx-auto">
-      <div className="glass-panel bg-surface-container/40 rounded-2xl p-8 mb-section-gap border border-white/10">
+    <main className="w-full px-4 md:px-content-margin py-stack-lg max-w-7xl mx-auto animate-fade-in">
+      <div className="glass-panel bg-surface-container/40 rounded-2xl p-6 md:p-8 mb-12 md:mb-section-gap border border-white/10">
         <div className="flex flex-col md:flex-row items-start md:items-center gap-stack-lg">
-          <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-primary/40">
+          <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-primary/40 shadow-[0_0_30px_rgba(208,188,255,0.2)]">
             <img
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuAToBYAhkGHQNDvzLRZ5d29PckyTgu5AVM42e997i4jF76Hlgn_lanRFRQTxIuBQVOvGX5qWoWRYcgid67cfOtyj5QQSGhyto8UONIxUlHD_xybTJsArpO2deq_hNgooZWudVb6oMdeB7fliG6KF0m-UyUnkPX4RMzuU1I33TbY2iPreb0HxRrLb336Y6tcziLSfjaV4s1pYuMfUZ-IVZPmh-1OiNCmmI_OApPrqgWKmHOKPppR_btC4Q"
               alt="Profile"
@@ -33,14 +30,14 @@ export default function DashboardPage() {
           </div>
           <div className="flex-1">
             <h1 className="font-sora text-headline-md text-on-surface mb-1">My Cinema</h1>
-            <p className="font-inter text-body-md text-on-surface-variant mb-3">
+            <p className="font-inter text-body-md text-on-surface-variant mb-4">
               Cinema Personality:{" "}
               <span className="text-primary font-semibold">The Surrealist Architect</span>
             </p>
-            <div className="flex flex-wrap gap-4">
-              <Stat label="Films Watched" value="47" />
+            <div className="flex flex-wrap gap-6 md:gap-10">
+              <Stat label="Films Watched" value={String(movies.length - watchlist.length)} />
               <Stat label="Watchlist" value={String(watchlist.length)} />
-              <Stat label="AI Match Avg" value="91%" />
+              <Stat label="AI Match Avg" value={`${avgMatch}%`} />
             </div>
           </div>
         </div>
@@ -50,22 +47,45 @@ export default function DashboardPage() {
         <h2 className="font-sora text-headline-md text-on-surface mb-stack-lg flex items-center gap-2">
           <span className="material-symbols-outlined text-primary">bookmark</span>
           Watchlist
+          <span className="font-inter text-body-md text-on-surface-variant font-normal ml-1">
+            ({watchlist.length})
+          </span>
         </h2>
         {watchlistMovies.length === 0 ? (
-          <p className="font-inter text-body-md text-on-surface-variant">
-            Your watchlist is empty.{" "}
-            <Link href="/discover" className="text-primary hover:underline">
+          <div className="glass-panel bg-surface-container/30 rounded-2xl p-12 text-center border border-white/5">
+            <span className="material-symbols-outlined text-5xl text-outline mb-4 block">
+              bookmark_add
+            </span>
+            <p className="font-inter text-body-lg text-on-surface-variant mb-4">
+              Your watchlist is empty.
+            </p>
+            <Link
+              href="/discover/"
+              className="inline-flex items-center gap-2 bg-primary/20 text-primary px-6 py-3 rounded-full border border-primary/30 font-inter"
+            >
               Discover films
             </Link>
-          </p>
+          </div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-gutter">
             {watchlistMovies.map((movie) => (
-              <WatchlistCard
-                key={movie.id}
-                movie={movie}
-                onRemove={() => toggleWatchlist(movie.id)}
-              />
+              <div key={movie.id} className="relative">
+                <MovieCard
+                  id={movie.id}
+                  title={movie.title}
+                  genres={movie.genres}
+                  match={movie.match}
+                  poster={movie.poster}
+                />
+                <button
+                  type="button"
+                  onClick={() => toggle(movie.id)}
+                  className="absolute top-2 right-2 z-20 glass-panel bg-surface/80 p-2 rounded-full text-primary hover:bg-primary/20 transition-colors"
+                  aria-label="Remove from watchlist"
+                >
+                  <span className="material-symbols-outlined text-[18px]">close</span>
+                </button>
+              </div>
             ))}
           </div>
         )}
@@ -74,7 +94,7 @@ export default function DashboardPage() {
       <section>
         <h2 className="font-sora text-headline-md text-on-surface mb-stack-lg flex items-center gap-2">
           <span className="material-symbols-outlined text-secondary">history</span>
-          Recently Watched
+          Browse Library
         </h2>
         <div className="flex flex-col gap-stack-md">
           {watched.map((movie) => (
@@ -82,11 +102,13 @@ export default function DashboardPage() {
               key={movie.id}
               className="glass-panel bg-surface-container/40 rounded-xl p-4 flex items-center gap-stack-md border border-white/5 hover:border-primary/20 transition-colors"
             >
-              <img
-                src={movie.poster}
-                alt={movie.title}
-                className="w-16 h-24 object-cover rounded-lg"
-              />
+              <Link href={`/movie/${movie.id}`}>
+                <img
+                  src={movie.poster}
+                  alt={movie.title}
+                  className="w-14 h-20 md:w-16 md:h-24 object-cover rounded-lg hover:scale-105 transition-transform"
+                />
+              </Link>
               <div className="flex-1 min-w-0">
                 <Link
                   href={`/movie/${movie.id}`}
@@ -94,18 +116,22 @@ export default function DashboardPage() {
                 >
                   {movie.title}
                 </Link>
-                <p className="font-inter text-metadata uppercase text-on-surface-variant">
-                  {movie.year} • {movie.genres.join(" • ")}
+                <p className="font-inter text-metadata uppercase text-on-surface-variant mt-1">
+                  {movie.year} • {movie.genres.join(" • ")} • {movie.match}% match
                 </p>
               </div>
               <button
                 type="button"
-                onClick={() => toggleWatchlist(movie.id)}
-                className="glass-panel p-2 rounded-full text-primary hover:bg-primary/10 transition-colors"
-                aria-label="Add to watchlist"
+                onClick={() => toggle(movie.id)}
+                className={`glass-panel p-2.5 rounded-full transition-colors ${
+                  has(movie.id)
+                    ? "text-primary bg-primary/10"
+                    : "text-on-surface-variant hover:text-primary hover:bg-primary/10"
+                }`}
+                aria-label={has(movie.id) ? "Remove from watchlist" : "Add to watchlist"}
               >
                 <span className="material-symbols-outlined">
-                  {watchlist.includes(movie.id) ? "bookmark" : "bookmark_add"}
+                  {has(movie.id) ? "bookmark" : "bookmark_add"}
                 </span>
               </button>
             </div>
@@ -118,42 +144,9 @@ export default function DashboardPage() {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="text-center">
+    <div>
       <p className="font-sora text-headline-md text-primary">{value}</p>
       <p className="font-inter text-metadata uppercase text-on-surface-variant">{label}</p>
-    </div>
-  );
-}
-
-function WatchlistCard({
-  movie,
-  onRemove,
-}: {
-  movie: (typeof movies)[0];
-  onRemove: () => void;
-}) {
-  return (
-    <div className="group relative aspect-[2/3] rounded-xl overflow-hidden">
-      <Link href={`/movie/${movie.id}`}>
-        <img
-          src={movie.poster}
-          alt={movie.title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-        />
-      </Link>
-      <button
-        type="button"
-        onClick={onRemove}
-        className="absolute top-2 right-2 glass-panel bg-surface/70 p-2 rounded-full text-primary hover:bg-primary/20 transition-colors"
-        aria-label="Remove from watchlist"
-      >
-        <span className="material-symbols-outlined text-[18px]">close</span>
-      </button>
-      <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-background to-transparent">
-        <p className="font-inter text-body-md font-bold text-on-surface truncate">
-          {movie.title}
-        </p>
-      </div>
     </div>
   );
 }

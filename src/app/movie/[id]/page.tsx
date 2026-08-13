@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { MovieActions } from "@/components/MovieActions";
+import { MovieCard } from "@/components/MovieCard";
 import { getMovie, movies } from "@/lib/movies";
 
 export function generateStaticParams() {
@@ -15,26 +17,36 @@ export default async function MoviePage({
   const movie = getMovie(id);
   if (!movie) notFound();
 
-  const related = movies.filter((m) => m.id !== id).slice(0, 3);
+  const related = movies
+    .filter((m) => m.id !== id && m.genres.some((g) => movie.genres.includes(g)))
+    .slice(0, 4);
 
   return (
-    <main className="w-full">
-      <section className="relative w-full min-h-[60vh] flex items-end">
+    <main className="w-full animate-fade-in">
+      <section className="relative w-full min-h-[55vh] md:min-h-[65vh] flex items-end">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url('${movie.image}')` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/30" />
-        <div className="relative z-10 px-content-margin py-section-gap w-full max-w-7xl mx-auto flex flex-col md:flex-row gap-stack-lg items-end">
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/40" />
+        <div className="relative z-10 px-4 md:px-content-margin py-12 md:py-section-gap w-full max-w-7xl mx-auto flex flex-col md:flex-row gap-stack-lg items-end">
           <img
             src={movie.poster}
             alt={movie.title}
-            className="w-48 md:w-64 rounded-xl shadow-2xl border border-white/10 hidden sm:block"
+            className="w-40 md:w-64 rounded-xl shadow-2xl border border-white/10 hidden sm:block flex-shrink-0"
           />
           <div className="flex-1">
-            <span className="font-inter text-metadata uppercase text-primary mb-2 block">
-              {movie.match}% AI Match
-            </span>
+            <div className="flex flex-wrap gap-2 mb-3">
+              <span className="font-inter text-metadata uppercase text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/30">
+                {movie.match}% AI Match
+              </span>
+              {movie.hiddenGem && (
+                <span className="font-inter text-metadata uppercase text-tertiary bg-tertiary/10 px-3 py-1 rounded-full border border-tertiary/30 flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[14px]">diamond</span>
+                  Hidden Gem
+                </span>
+              )}
+            </div>
             <h1 className="font-sora text-hero-title-mobile md:text-headline-lg text-on-surface mb-4">
               {movie.title}
             </h1>
@@ -47,62 +59,32 @@ export default async function MoviePage({
               <span>{movie.duration}</span>
               <span>{movie.genres.join(" • ")}</span>
             </div>
-            <p className="font-inter text-body-lg text-on-surface max-w-2xl mb-6">
+            <p className="font-inter text-body-lg text-on-surface max-w-2xl mb-4 leading-relaxed">
               {movie.synopsis}
             </p>
             <p className="font-inter text-body-md text-on-surface-variant mb-6">
-              Directed by {movie.director}
+              Directed by <span className="text-on-surface">{movie.director}</span>
             </p>
-            <div className="flex flex-wrap gap-4">
-              <button
-                type="button"
-                className="bg-gradient-to-r from-primary to-inverse-primary text-on-primary font-inter font-semibold px-6 py-3 rounded-full flex items-center gap-2 hover:scale-105 transition-transform"
-              >
-                <span className="material-symbols-outlined">play_arrow</span>
-                Watch Trailer
-              </button>
-              <button
-                type="button"
-                className="glass-panel bg-surface/30 text-on-surface font-inter px-6 py-3 rounded-full hover:bg-surface/50 transition-colors flex items-center gap-2"
-              >
-                <span className="material-symbols-outlined">bookmark_add</span>
-                Add to Watchlist
-              </button>
-              <Link
-                href="/copilot"
-                className="glass-panel bg-primary-container/20 text-primary font-inter px-6 py-3 rounded-full border border-primary/30 hover:bg-primary-container/40 transition-colors flex items-center gap-2"
-              >
-                <span className="material-symbols-outlined">forum</span>
-                Ask AI
-              </Link>
-            </div>
+            <MovieActions movieId={movie.id} movieTitle={movie.title} />
           </div>
         </div>
       </section>
 
-      <section className="px-content-margin py-section-gap max-w-7xl mx-auto">
+      <section className="px-4 md:px-content-margin py-12 md:py-section-gap max-w-7xl mx-auto">
         <h2 className="font-sora text-headline-md text-on-surface mb-stack-lg">
           You Might Also Like
         </h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-gutter">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-gutter">
           {related.map((m) => (
-            <Link
+            <MovieCard
               key={m.id}
-              href={`/movie/${m.id}`}
-              className="group glass-panel bg-surface-container/40 rounded-xl overflow-hidden border border-white/5 hover:border-primary/30 transition-colors"
-            >
-              <img
-                src={m.poster}
-                alt={m.title}
-                className="w-full aspect-[2/3] object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="p-4">
-                <h3 className="font-inter text-body-lg font-bold text-on-surface">{m.title}</h3>
-                <p className="font-inter text-metadata uppercase text-on-surface-variant mt-1">
-                  {m.genres.join(" • ")}
-                </p>
-              </div>
-            </Link>
+              id={m.id}
+              title={m.title}
+              genres={m.genres}
+              match={m.match}
+              poster={m.poster}
+              hiddenGem={m.hiddenGem}
+            />
           ))}
         </div>
       </section>
