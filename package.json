@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "sync:tmdb": "node scripts/sync-tmdb.mjs",
+    "dev": "npm run sync:tmdb && next dev",
+    "build": "npm run sync:tmdb && next build",
     "start": "next start",
     "lint": "next lint"
   },

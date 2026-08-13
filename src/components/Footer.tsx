@@ -15,8 +15,20 @@ export function Footer() {
           </a>
         ))}
       </div>
-      <p className="font-inter text-metadata uppercase text-on-surface-variant mt-4 text-center">
+      <p className="font-inter text-metadata uppercase text-on-surface-variant mt-4 text-center max-w-lg">
         © 2026 CineMind AI. Your Cinema Personality: The Surrealist Architect.
+      </p>
+      <p className="font-inter text-[10px] text-on-surface-variant/60 text-center">
+        Movie data provided by{" "}
+        <a
+          href="https://www.themoviedb.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline hover:text-primary"
+        >
+          TMDB
+        </a>
+        . This product uses the TMDB API but is not endorsed or certified by TMDB.
       </p>
     </footer>
   );

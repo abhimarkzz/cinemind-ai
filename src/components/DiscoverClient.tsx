@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { MovieCard } from "@/components/MovieCard";
 import { SearchBar } from "@/components/SearchBar";
-import type { DiscoverTab, Movie } from "@/lib/movies";
-import { genres } from "@/lib/movies";
+import type { DiscoverTab, Movie } from "@/data/types";
+import { genres } from "@/data/types";
+import { searchMovies, tmdbToMovieCard, getApiKey } from "@/lib/tmdb";
 
 const tabs: { id: DiscoverTab; label: string; icon?: string }[] = [
   { id: "all", label: "All" },
@@ -22,12 +23,43 @@ const sidebarFilters = [
   { icon: "psychology", label: "Complexity" },
 ];
 
+type SearchMovie = Movie & { isTmdbSearch?: boolean };
+
 export function DiscoverClient({ movies }: { movies: Movie[] }) {
   const searchParams = useSearchParams();
   const query = searchParams.get("q")?.toLowerCase() ?? "";
   const genreParam = searchParams.get("genre") ?? "All";
   const [activeTab, setActiveTab] = useState<DiscoverTab>("all");
   const [activeFilter, setActiveFilter] = useState("Genre");
+  const [tmdbResults, setTmdbResults] = useState<SearchMovie[]>([]);
+  const [tmdbLoading, setTmdbLoading] = useState(false);
+  const hasTmdbKey = !!getApiKey();
+
+  useEffect(() => {
+    if (!query || !hasTmdbKey) {
+      setTmdbResults([]);
+      return;
+    }
+
+    const timer = setTimeout(async () => {
+      setTmdbLoading(true);
+      try {
+        const results = await searchMovies(query);
+        const localTmdbIds = new Set(movies.map((m) => m.tmdbId));
+        const extra = results
+          .filter((r) => !localTmdbIds.has(r.id))
+          .slice(0, 8)
+          .map(tmdbToMovieCard);
+        setTmdbResults(extra);
+      } catch {
+        setTmdbResults([]);
+      } finally {
+        setTmdbLoading(false);
+      }
+    }, 400);
+
+    return () => clearTimeout(timer);
+  }, [query, hasTmdbKey, movies]);
 
   const filtered = useMemo(() => {
     let list = movies.filter((movie) => {
@@ -52,9 +84,13 @@ export function DiscoverClient({ movies }: { movies: Movie[] }) {
   const featured = filtered[0];
   const rest = filtered.slice(1);
 
+  function movieHref(movie: SearchMovie) {
+    if (movie.isTmdbSearch) return `/movie/detail/?tmdb=${movie.tmdbId}`;
+    return `/movie/${movie.id}/`;
+  }
+
   return (
     <div className="flex flex-1 relative min-h-screen">
-      {/* Sidebar — desktop */}
       <aside className="hidden lg:flex flex-col w-64 fixed left-0 top-16 bottom-0 bg-surface-container/60 backdrop-blur-2xl border-r border-white/5 pt-stack-lg z-30">
         <div className="px-4 mb-6">
           <h2 className="font-sora text-headline-md text-primary">Filters</h2>
@@ -92,21 +128,29 @@ export function DiscoverClient({ movies }: { movies: Movie[] }) {
 
       <main className="flex-1 lg:ml-64 px-4 md:px-content-margin py-stack-lg max-w-7xl mx-auto lg:max-w-none lg:mx-0 lg:pr-content-margin">
         <div className="flex flex-col gap-stack-lg mb-stack-lg animate-fade-in">
-          <div>
-            <h1 className="font-sora text-headline-lg md:text-headline-lg text-on-surface mb-2">
-              Discover{" "}
-              {genreParam !== "All" && (
-                <span className="text-primary font-light">{genreParam}</span>
-              )}
-            </h1>
-            <p className="font-inter text-body-lg text-on-surface-variant">
-              Explore AI-curated films tailored to your cinematic taste.
-            </p>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+            <div>
+              <h1 className="font-sora text-headline-lg text-on-surface mb-2">
+                Discover{" "}
+                {genreParam !== "All" && (
+                  <span className="text-primary font-light">{genreParam}</span>
+                )}
+              </h1>
+              <p className="font-inter text-body-lg text-on-surface-variant">
+                Explore AI-curated films — powered by{" "}
+                <span className="text-primary">TMDB</span>
+              </p>
+            </div>
+            {hasTmdbKey && (
+              <span className="inline-flex items-center gap-1.5 glass-panel bg-secondary/10 text-secondary px-3 py-1.5 rounded-full text-metadata uppercase border border-secondary/20 w-fit">
+                <span className="material-symbols-outlined text-[14px]">cloud_done</span>
+                Live search on
+              </span>
+            )}
           </div>
-          <SearchBar placeholder="Describe a mood, scene, or film concept..." />
+          <SearchBar placeholder="Search TMDB — title, genre, or mood..." />
         </div>
 
-        {/* Genre chips */}
         <div className="flex gap-2 flex-wrap mb-stack-lg">
           {genres.map((g) => {
             const href =
@@ -128,7 +172,6 @@ export function DiscoverClient({ movies }: { movies: Movie[] }) {
           })}
         </div>
 
-        {/* Tabs */}
         <div className="flex gap-4 md:gap-6 overflow-x-auto hide-scrollbar mb-stack-lg border-b border-white/10 pb-4">
           {tabs.map(({ id, label, icon }) => (
             <button
@@ -151,12 +194,12 @@ export function DiscoverClient({ movies }: { movies: Movie[] }) {
 
         {query && (
           <p className="font-inter text-body-md text-on-surface-variant mb-stack-lg">
-            Results for &ldquo;{query}&rdquo; — {filtered.length} film
-            {filtered.length !== 1 ? "s" : ""}
+            Results for &ldquo;{query}&rdquo; — {filtered.length} in library
+            {tmdbLoading ? ", searching TMDB..." : tmdbResults.length ? `, +${tmdbResults.length} from TMDB` : ""}
           </p>
         )}
 
-        {filtered.length === 0 ? (
+        {filtered.length === 0 && tmdbResults.length === 0 && !tmdbLoading ? (
           <div className="text-center py-section-gap">
             <span className="material-symbols-outlined text-6xl text-outline mb-4 block">
               movie_filter
@@ -173,31 +216,57 @@ export function DiscoverClient({ movies }: { movies: Movie[] }) {
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-gutter">
-            {featured && (
-              <MovieCard
-                id={featured.id}
-                title={featured.title}
-                genres={featured.genres}
-                match={featured.match}
-                poster={featured.poster}
-                synopsis={featured.synopsis}
-                featured
-                className="col-span-2 row-span-2 hidden md:block"
-              />
+          <>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-gutter">
+              {featured && (
+                <MovieCard
+                  id={featured.id}
+                  title={featured.title}
+                  genres={featured.genres}
+                  match={featured.match}
+                  poster={featured.poster}
+                  synopsis={featured.synopsis}
+                  featured
+                  href={movieHref(featured)}
+                  className="col-span-2 row-span-2 hidden md:block"
+                />
+              )}
+              {(featured ? rest : filtered).map((movie) => (
+                <MovieCard
+                  key={movie.id}
+                  id={movie.id}
+                  title={movie.title}
+                  genres={movie.genres}
+                  match={movie.match}
+                  poster={movie.poster}
+                  hiddenGem={movie.hiddenGem}
+                  href={movieHref(movie)}
+                />
+              ))}
+            </div>
+
+            {tmdbResults.length > 0 && (
+              <section className="mt-section-gap">
+                <h2 className="font-sora text-headline-md text-on-surface mb-stack-lg flex items-center gap-2">
+                  <span className="material-symbols-outlined text-secondary">cloud</span>
+                  More from TMDB
+                </h2>
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-gutter">
+                  {tmdbResults.map((movie) => (
+                    <MovieCard
+                      key={movie.id}
+                      id={movie.id}
+                      title={movie.title}
+                      genres={movie.genres}
+                      match={movie.match}
+                      poster={movie.poster}
+                      href={movieHref(movie)}
+                    />
+                  ))}
+                </div>
+              </section>
             )}
-            {(featured ? rest : filtered).map((movie) => (
-              <MovieCard
-                key={movie.id}
-                id={movie.id}
-                title={movie.title}
-                genres={movie.genres}
-                match={movie.match}
-                poster={movie.poster}
-                hiddenGem={movie.hiddenGem}
-              />
-            ))}
-          </div>
+          </>
         )}
       </main>
     </div>

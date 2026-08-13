@@ -1,0 +1,235 @@
+{
+  "syncedAt": "2026-08-13T04:52:19.389Z",
+  "source": "fallback",
+  "movies": [
+    {
+      "id": "interstellar",
+      "tmdbId": 157336,
+      "title": "Interstellar",
+      "year": 2014,
+      "duration": "2h 49m",
+      "rating": 8.5,
+      "genres": [
+        "Sci-Fi",
+        "Drama"
+      ],
+      "match": 98,
+      "image": "https://image.tmdb.org/t/p/original/628Dep6AxEtDxjZoGP78TSOx7LW.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6CUCUmg5EN0G0.jpg",
+      "synopsis": "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
+      "director": "Christopher Nolan",
+      "aiReason": "Matches your love for deep space exploration",
+      "trending": true,
+      "hiddenGem": false
+    },
+    {
+      "id": "dune",
+      "tmdbId": 438631,
+      "title": "Dune",
+      "year": 2021,
+      "duration": "2h 35m",
+      "rating": 8,
+      "genres": [
+        "Sci-Fi",
+        "Adventure"
+      ],
+      "match": 94,
+      "image": "https://image.tmdb.org/t/p/original/jYr2kWDQV41iGG3FBJ4o0mC1TVf.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/d5NX3KkBHeMXMI4dG3e7wi1lhAU.jpg",
+      "synopsis": "Paul Atreides leads nomadic tribes in a battle to control the desert planet Arrakis.",
+      "director": "Denis Villeneuve",
+      "trending": true,
+      "hiddenGem": false
+    },
+    {
+      "id": "blade-runner-2049",
+      "tmdbId": 335984,
+      "title": "Blade Runner 2049",
+      "year": 2017,
+      "duration": "2h 44m",
+      "rating": 8,
+      "genres": [
+        "Sci-Fi",
+        "Mystery"
+      ],
+      "match": 89,
+      "image": "https://image.tmdb.org/t/p/original/enWji9cMGnb5HpEg3R2f1UwbBKw.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/gajva2Dljws8R5sImeyPM9ewRWN.jpg",
+      "synopsis": "Young blade runner K's discovery leads him to track down former blade runner Rick Deckard.",
+      "director": "Denis Villeneuve",
+      "trending": true,
+      "hiddenGem": false
+    },
+    {
+      "id": "inception",
+      "tmdbId": 27205,
+      "title": "Inception",
+      "year": 2010,
+      "duration": "2h 28m",
+      "rating": 8.4,
+      "genres": [
+        "Action",
+        "Sci-Fi"
+      ],
+      "match": 85,
+      "image": "https://image.tmdb.org/t/p/original/s3TBrRGB1iav7gFOCNx3hKtGuIq.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/edv5CWhvXQx0ifYwVFVe8aMjXIm.jpg",
+      "synopsis": "A thief who steals corporate secrets through dream-sharing technology is given the inverse task of planting an idea.",
+      "director": "Christopher Nolan",
+      "trending": false,
+      "hiddenGem": false
+    },
+    {
+      "id": "arrival",
+      "tmdbId": 329865,
+      "title": "Arrival",
+      "year": 2016,
+      "duration": "1h 56m",
+      "rating": 7.6,
+      "genres": [
+        "Sci-Fi",
+        "Drama"
+      ],
+      "match": 91,
+      "image": "https://image.tmdb.org/t/p/original/xZFONXj3yT2w9HoTw2P5o0j4O4V.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/x2FJ7tcl6MmjWzYgU2xL7L1WxR6.jpg",
+      "synopsis": "A linguist works with the military to communicate with alien lifeforms after twelve mysterious spacecraft appear.",
+      "director": "Denis Villeneuve",
+      "trending": false,
+      "hiddenGem": true
+    },
+    {
+      "id": "ex-machina",
+      "tmdbId": 264660,
+      "title": "Ex Machina",
+      "year": 2014,
+      "duration": "1h 48m",
+      "rating": 7.6,
+      "genres": [
+        "Sci-Fi",
+        "Thriller"
+      ],
+      "match": 87,
+      "image": "https://image.tmdb.org/t/p/original/xoXDgWLl24E3ixo8RKhVeeMpM3.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/bNC7JExvjaRM0QA5Om5sCZ0t1Kk.jpg",
+      "synopsis": "A young programmer is selected to evaluate the human qualities of a highly advanced humanoid A.I.",
+      "director": "Alex Garland",
+      "trending": false,
+      "hiddenGem": true
+    },
+    {
+      "id": "the-matrix",
+      "tmdbId": 603,
+      "title": "The Matrix",
+      "year": 1999,
+      "duration": "2h 16m",
+      "rating": 8.2,
+      "genres": [
+        "Action",
+        "Sci-Fi"
+      ],
+      "match": 88,
+      "image": "https://image.tmdb.org/t/p/original/icmmLn4CWA1tPpCbLHBp0HlwID.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",
+      "synopsis": "A computer hacker learns about the true nature of his reality and his role in the war against its controllers.",
+      "director": "Lana & Lilly Wachowski",
+      "trending": true,
+      "hiddenGem": false
+    },
+    {
+      "id": "gravity",
+      "tmdbId": 49047,
+      "title": "Gravity",
+      "year": 2013,
+      "duration": "1h 31m",
+      "rating": 7.2,
+      "genres": [
+        "Sci-Fi",
+        "Drama"
+      ],
+      "match": 82,
+      "image": "https://image.tmdb.org/t/p/original/7hSkQsaj0e4Bn7hH2JDyz8zz8G9.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/uQp2mi7S14wP76MLmadag7z0TxI.jpg",
+      "synopsis": "Two astronauts work together to survive after an accident leaves them adrift in space.",
+      "director": "Alfonso Cuarón",
+      "trending": false,
+      "hiddenGem": false
+    },
+    {
+      "id": "dune-part-two",
+      "tmdbId": 693134,
+      "title": "Dune: Part Two",
+      "year": 2024,
+      "duration": "2h 46m",
+      "rating": 8.3,
+      "genres": [
+        "Sci-Fi",
+        "Adventure"
+      ],
+      "match": 96,
+      "image": "https://image.tmdb.org/t/p/original/xOMo8BRK7PfeJv9JC4ua5zXPebG.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlFzZR86Iz6CaUq.jpg",
+      "synopsis": "Paul Atreides unites with Chani and the Fremen while seeking revenge against those who destroyed his family.",
+      "director": "Denis Villeneuve",
+      "trending": true,
+      "hiddenGem": false
+    },
+    {
+      "id": "blade-runner",
+      "tmdbId": 78,
+      "title": "Blade Runner",
+      "year": 1982,
+      "duration": "1h 57m",
+      "rating": 7.9,
+      "genres": [
+        "Sci-Fi",
+        "Mystery"
+      ],
+      "match": 84,
+      "image": "https://image.tmdb.org/t/p/original/kGzFbGhp99zva6oZdfWz03Y25c.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/63N9uy8II9MHA2DEm3QJ4M2KX3Q.jpg",
+      "synopsis": "A blade runner must pursue and terminate four replicants who stole a ship in space and have returned to Earth.",
+      "director": "Ridley Scott",
+      "trending": false,
+      "hiddenGem": true
+    },
+    {
+      "id": "alien",
+      "tmdbId": 348,
+      "title": "Alien",
+      "year": 1979,
+      "duration": "1h 57m",
+      "rating": 8.2,
+      "genres": [
+        "Sci-Fi",
+        "Thriller"
+      ],
+      "match": 86,
+      "image": "https://image.tmdb.org/t/p/original/amrudD8MDescK1CsXsYFqHaP2iu.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/vfrQkZPIxq6Kba77q6RxOcMCTqb.jpg",
+      "synopsis": "The crew of a commercial spacecraft encounters a deadly lifeform after investigating an unknown transmission.",
+      "director": "Ridley Scott",
+      "trending": false,
+      "hiddenGem": true
+    },
+    {
+      "id": "2001-a-space-odyssey",
+      "tmdbId": 62,
+      "title": "2001: A Space Odyssey",
+      "year": 1968,
+      "duration": "2h 29m",
+      "rating": 8.1,
+      "genres": [
+        "Sci-Fi",
+        "Mystery"
+      ],
+      "match": 90,
+      "image": "https://image.tmdb.org/t/p/original/xwrvahgcGz2irM1778xNxzC1T2q.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/6SfS5-50IP0d11OcXj2_Bsq0gJc.jpg",
+      "synopsis": "Humanity finds a mysterious object buried beneath the lunar surface and sets off to find its origins.",
+      "director": "Stanley Kubrick",
+      "trending": false,
+      "hiddenGem": true
+    }
+  ]
+}

@@ -11,6 +11,7 @@ type MovieCardProps = {
   hiddenGem?: boolean;
   className?: string;
   featured?: boolean;
+  href?: string;
 };
 
 export function MovieCard({
@@ -23,11 +24,14 @@ export function MovieCard({
   hiddenGem,
   className = "",
   featured = false,
+  href,
 }: MovieCardProps) {
+  const link = href ?? `/movie/${id}/`;
+
   if (featured) {
     return (
       <Link
-        href={`/movie/${id}`}
+        href={link}
         className={`group relative col-span-2 row-span-2 rounded-xl overflow-hidden glass-panel aspect-[4/5] md:aspect-auto md:min-h-[480px] hover:scale-[1.01] transition-transform duration-500 cursor-pointer block ${className}`}
       >
         <img
@@ -68,11 +72,12 @@ export function MovieCard({
     <div
       className={`group relative aspect-[2/3] rounded-xl overflow-hidden cursor-pointer ${className}`}
     >
-      <Link href={`/movie/${id}`} className="block w-full h-full">
+      <Link href={link} className="block w-full h-full">
         <img
           alt={`${title} poster`}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           src={poster}
+          loading="lazy"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
         {hiddenGem ? (
