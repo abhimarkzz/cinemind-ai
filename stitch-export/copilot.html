@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CineMind AI - AI Copilot</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#e1e0ff",
+                      "error-container": "#93000a",
+                      "on-primary": "#3c0091",
+                      "outline": "#958ea0",
+                      "on-tertiary-container": "#560038",
+                      "secondary-container": "#3131c0",
+                      "on-primary-fixed": "#23005c",
+                      "on-error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#c0c1ff",
+                      "inverse-primary": "#6d3bd7",
+                      "inverse-on-surface": "#283044",
+                      "primary": "#d0bcff",
+                      "tertiary": "#ffafd3",
+                      "surface": "#0b1326",
+                      "surface-container": "#171f33",
+                      "surface-variant": "#2d3449",
+                      "primary-fixed": "#e9ddff",
+                      "primary-container": "#a078ff",
+                      "outline-variant": "#494454",
+                      "tertiary-fixed": "#ffd8e7",
+                      "inverse-surface": "#dae2fd",
+                      "on-background": "#dae2fd",
+                      "on-secondary-fixed-variant": "#2f2ebe",
+                      "on-secondary-container": "#b0b2ff",
+                      "on-tertiary": "#620040",
+                      "surface-container-high": "#222a3d",
+                      "on-tertiary-fixed-variant": "#85145a",
+                      "surface-bright": "#31394d",
+                      "error": "#ffb4ab",
+                      "primary-fixed-dim": "#d0bcff",
+                      "on-primary-container": "#340080",
+                      "surface-container-highest": "#2d3449",
+                      "surface-container-lowest": "#060e20",
+                      "surface-container-low": "#131b2e",
+                      "surface-dim": "#0b1326",
+                      "background": "#0b1326",
+                      "on-secondary-fixed": "#07006c",
+                      "on-error": "#690005",
+                      "surface-tint": "#d0bcff",
+                      "secondary": "#c0c1ff",
+                      "tertiary-container": "#e364a7",
+                      "on-surface-variant": "#cbc3d7",
+                      "tertiary-fixed-dim": "#ffafd3",
+                      "on-primary-fixed-variant": "#5516be",
+                      "on-surface": "#dae2fd",
+                      "on-tertiary-fixed": "#3d0026",
+                      "on-secondary": "#1000a9"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "section-gap": "80px",
+                      "gutter": "24px",
+                      "stack-sm": "8px",
+                      "stack-md": "16px",
+                      "stack-lg": "32px",
+                      "content-margin": "40px"
+              },
+              "fontFamily": {
+                      "hero-title-mobile": [
+                              "Sora"
+                      ],
+                      "headline-md": [
+                              "Sora"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Sora"
+                      ],
+                      "hero-title": [
+                              "Sora"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "metadata": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "hero-title-mobile": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "hero-title": [
+                              "72px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "metadata": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        
+        .glass-panel {
+            background: rgba(23, 31, 51, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+        }
+
+        .ai-glow {
+            box-shadow: 0 0 40px rgba(208, 188, 255, 0.2);
+        }
+
+        .pulse-animation {
+            animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.surface-variant');
+            border-radius: theme('borderRadius.full');
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.outline-variant');
+        }
+    </style>
+</head>
+<body class="h-screen w-full flex flex-col overflow-hidden">
+<!-- TopNavBar (Shared Component) -->
+<nav class="bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_40px_rgba(208,188,255,0.1)] docked full-width top-0 sticky z-50 flex justify-between items-center w-full px-content-margin h-20">
+<div class="flex items-center gap-gutter">
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tighter">CineMind AI</span>
+</div>
+<div class="hidden md:flex items-center gap-stack-lg">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors hover:bg-white/5 transition-all duration-300 px-4 py-2 rounded-lg scale-95 active:scale-90 transition-transform" href="#">Discover</a>
+<a class="font-body-md text-body-md text-primary border-b-2 border-primary pb-1 hover:bg-white/5 transition-all duration-300 px-4 py-2 rounded-lg scale-95 active:scale-90 transition-transform" href="#">AI Copilot</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors hover:bg-white/5 transition-all duration-300 px-4 py-2 rounded-lg scale-95 active:scale-90 transition-transform" href="#">Watchlist</a>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors scale-95 active:scale-90 transition-transform p-2 rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors scale-95 active:scale-90 transition-transform p-2 rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined" data-icon="contrast">contrast</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden border border-white/10">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A cinematic close-up portrait of a user avatar, bathed in moody neon purple and deep obsidian lighting. The aesthetic is high-end, modern, and perfectly suited for a premium streaming platform interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBD1EIUP7gIjXvpCTxhu01v68vFtQ_7KFUXDm7snNth38BFyTDl_DuCs_QCnO4xrq86MsRJTUA8GAWgzwia4ms9OO0kCSFLCB684A1KsUMVGjZbUsE1KsLXpuq65_Mfnai5lFk75mCcln-ksfSXLoop05NCoru8EC_Ihhd5tv6ljMqR1tLrIY13cAS57tm2mZ__0OD-uwG4RVIs9PelFOZ-OmHtfP1doJnlaxzUxA-QkloqjWmG4f0lvw"/>
+</div>
+</div>
+</nav>
+<div class="flex-1 flex overflow-hidden">
+<!-- Left Panel: Chat History -->
+<aside class="w-80 border-r border-white/5 bg-surface-container/30 hidden lg:flex flex-col">
+<div class="p-6 border-b border-white/5">
+<button class="w-full py-3 px-4 rounded-xl bg-primary-container/20 text-primary border border-primary/30 flex items-center justify-center gap-2 hover:bg-primary-container/30 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+<span class="font-body-md text-body-md font-semibold">New Conversation</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-2">
+<div class="px-4 py-2">
+<span class="font-metadata text-metadata text-outline uppercase tracking-wider">Today</span>
+</div>
+<button class="w-full text-left p-3 rounded-lg bg-white/5 text-on-surface hover:bg-white/10 transition-colors flex items-start gap-3">
+<span class="material-symbols-outlined text-outline mt-1 text-[18px]" data-icon="chat_bubble">chat_bubble</span>
+<div>
+<p class="font-body-md text-body-md text-sm truncate">Atmospheric Sci-Fi</p>
+<p class="font-metadata text-metadata text-outline truncate mt-1">"I need something like Blade Runner..."</p>
+</div>
+</button>
+<div class="px-4 py-2 mt-4">
+<span class="font-metadata text-metadata text-outline uppercase tracking-wider">Previous 7 Days</span>
+</div>
+<button class="w-full text-left p-3 rounded-lg text-on-surface-variant hover:bg-white/5 transition-colors flex items-start gap-3">
+<span class="material-symbols-outlined text-outline mt-1 text-[18px]" data-icon="chat_bubble">chat_bubble</span>
+<div>
+<p class="font-body-md text-body-md text-sm truncate">Comedy for Friday</p>
+</div>
+</button>
+<button class="w-full text-left p-3 rounded-lg text-on-surface-variant hover:bg-white/5 transition-colors flex items-start gap-3">
+<span class="material-symbols-outlined text-outline mt-1 text-[18px]" data-icon="chat_bubble">chat_bubble</span>
+<div>
+<p class="font-body-md text-body-md text-sm truncate">French New Wave</p>
+</div>
+</button>
+</div>
+</aside>
+<!-- Main Chat Area -->
+<main class="flex-1 flex flex-col relative bg-gradient-to-b from-surface to-background">
+<!-- Chat Messages Container -->
+<div class="flex-1 overflow-y-auto p-content-margin pb-32">
+<div class="max-w-4xl mx-auto space-y-stack-lg">
+<!-- Welcome Message -->
+<div class="text-center py-stack-lg">
+<div class="w-16 h-16 rounded-full bg-primary-container/20 flex items-center justify-center mx-auto mb-6 ai-glow relative">
+<span class="material-symbols-outlined text-primary text-[32px] pulse-animation" data-icon="smart_toy">smart_toy</span>
+<div class="absolute inset-0 rounded-full border border-primary/30"></div>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface mb-2">Welcome back, Analyst.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">What's the mood tonight?</p>
+<!-- Suggestion Chips -->
+<div class="flex flex-wrap justify-center gap-3 mt-8">
+<button class="px-5 py-2.5 rounded-full border border-white/10 glass-panel hover:bg-white/5 transition-colors font-body-md text-body-md text-on-surface text-sm">Something funny</button>
+<button class="px-5 py-2.5 rounded-full border border-white/10 glass-panel hover:bg-white/5 transition-colors font-body-md text-body-md text-on-surface text-sm">Mind-bending</button>
+<button class="px-5 py-2.5 rounded-full border border-white/10 glass-panel hover:bg-white/5 transition-colors font-body-md text-body-md text-on-surface text-sm">Under 2 hours</button>
+<button class="px-5 py-2.5 rounded-full border border-white/10 glass-panel hover:bg-white/5 transition-colors font-body-md text-body-md text-on-surface text-sm">Like Christopher Nolan</button>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex justify-end mt-12">
+<div class="max-w-[70%] bg-surface-container rounded-2xl rounded-tr-sm p-5 border border-white/5">
+<p class="font-body-md text-body-md text-on-surface">I'm looking for atmospheric sci-fi, similar vibe to Arrival but maybe with more action.</p>
+</div>
+</div>
+<!-- AI Response -->
+<div class="flex justify-start gap-4">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 flex-shrink-0 flex items-center justify-center mt-1 border border-primary/20">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="max-w-[85%] space-y-4">
+<div class="glass-panel rounded-2xl rounded-tl-sm p-6">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">Based on your interest in atmospheric sci-fi, I recommend <span class="text-primary font-semibold">Inception</span>. <span class="inline-flex items-center gap-1 bg-primary/10 text-primary px-2 py-0.5 rounded text-sm ml-1"><span class="material-symbols-outlined text-[14px]" data-icon="auto_awesome">auto_awesome</span> 92% Match</span></p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-3">Why? It features complex layers, high-stakes mystery, and matches your preference for strong visuals while delivering significantly more action than Arrival.</p>
+</div>
+<!-- Recommendation Cards (Bento Grid Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+<!-- Card 1 -->
+<div class="glass-panel rounded-xl overflow-hidden group cursor-pointer relative">
+<div class="aspect-[2/3] w-full relative">
+<img alt="Inception Poster" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A cinematic, high-contrast movie poster composition in a dark, atmospheric sci-fi style. Features deep obsidian shadows, glowing neon violet accents, and surreal architectural elements. The mood is tense and highly stylized, fitting for a premium AI film interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs6mE6Q7pa-qqbJWJ859aQS66Cu4xbX4SVOpWYBc-KTGJIPWvcsRon9NRuQOpfl3GhPIAExzoMcYP2O8uA0V291qad7wK4MTc9R36UyitnELD1IzzktR4TpVxLf4BGNdTYEJ5qAyqa-SpTvs-hKBPe9rGdxaBp78NFAcLiNX6gpljgiV7JF9q0otix8ZiKzWintaVBDRo61CCkh27AOgyFKsCPC3DKQEq7UZ25eneAG_pVieoPP7J-Aw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+</div>
+<div class="absolute inset-x-0 bottom-0 p-4">
+<div class="flex items-center justify-between mb-1">
+<h3 class="font-body-md text-body-md font-bold text-on-surface truncate">Inception</h3>
+<span class="bg-primary text-on-primary text-[10px] font-bold px-1.5 py-0.5 rounded">92%</span>
+</div>
+<p class="font-metadata text-metadata text-on-surface-variant">2010 • Sci-Fi/Action</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-panel rounded-xl overflow-hidden group cursor-pointer relative">
+<div class="aspect-[2/3] w-full relative">
+<img alt="Blade Runner 2049 Poster" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A moody, atmospheric science fiction movie poster visual featuring neon light leaks against an obsidian background. Elements of futuristic dystopia are hinted at. The lighting is cinematic, utilizing a striking purple and deep blue palette suitable for a luxury cinema app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUpAT33eqzHmoRl3xegYkXWYwgiFJJ4pkcvZfvNh-8cev7ahL3-EL2leMnN-F4TvMqXpJZsltz1clmueaJs7tcXPW7v2iU2nItvHg2TgFktblIPFY8KPIPZPQuH2NsyCHQjgtoxiEeMlNN-GYvyTBU2I294hzyP0nxypDTcvFSxAuk5Vsw1wIr-4LMN1LerKha2IsT-7HKhZ_DX-6dGIkF2nprjpa5WU1rwLaf8kG-jgxmFSnllgoOuw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+</div>
+<div class="absolute inset-x-0 bottom-0 p-4">
+<div class="flex items-center justify-between mb-1">
+<h3 class="font-body-md text-body-md font-bold text-on-surface truncate">Blade Runner 2049</h3>
+<span class="bg-primary/80 text-on-primary text-[10px] font-bold px-1.5 py-0.5 rounded">88%</span>
+</div>
+<p class="font-metadata text-metadata text-on-surface-variant">2017 • Sci-Fi/Mystery</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="glass-panel rounded-xl overflow-hidden group cursor-pointer relative">
+<div class="aspect-[2/3] w-full relative">
+<img alt="Interstellar Poster" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A visually striking movie poster concept focusing on space and deep atmospheric tension. The image uses dark blacks and bright, ethereal white/violet glows to create depth and mystery. High-end, cinematic quality perfect for a premium AI streaming UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4J2GGE2TqUFcsUTSLdyXE2RfLYVaLR0zeaYKG9QInBSXhnUnAJYd3QzvSbgrXyMomsn_6MCzFMm_2UkrS8jHqxkTzxx8PtJoHySRCGj8vL7ypuq-D4uvFRDV8D1AeFGtbV67AF28_lW_xWmkRWv1G5TigF6YMZdvaEtc2YA7DykWBbKzJCafwKiCPDgv5ZsYdNlZ3eadtFFzavOK1q8icjpu_qsCAjYcckfAgSnSbeTuEdEtY7loXqg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+</div>
+<div class="absolute inset-x-0 bottom-0 p-4">
+<div class="flex items-center justify-between mb-1">
+<h3 class="font-body-md text-body-md font-bold text-on-surface truncate">Interstellar</h3>
+<span class="bg-primary/60 text-on-primary text-[10px] font-bold px-1.5 py-0.5 rounded">85%</span>
+</div>
+<p class="font-metadata text-metadata text-on-surface-variant">2014 • Sci-Fi/Drama</p>
+</div>
+</div>
+</div>
+<div class="flex gap-2 mt-2">
+<button class="text-xs font-metadata text-metadata text-outline hover:text-on-surface transition-colors flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="thumb_up">thumb_up</span> Helpful</button>
+<button class="text-xs font-metadata text-metadata text-outline hover:text-on-surface transition-colors flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="thumb_down">thumb_down</span> Not quite</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Input Bar -->
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background via-background/95 to-transparent pt-12">
+<div class="max-w-3xl mx-auto relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary/20 via-inverse-primary/20 to-primary/20 rounded-[2rem] blur opacity-50 group-focus-within:opacity-100 transition duration-500"></div>
+<div class="relative glass-panel rounded-[2rem] flex items-center p-2 pr-4 ai-glow">
+<button class="p-3 text-primary hover:text-inverse-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface font-body-lg text-body-lg placeholder-on-surface-variant/50 px-2 h-12" placeholder="Ask anything..." type="text"/>
+<button class="p-3 bg-primary text-on-primary rounded-full hover:bg-inverse-primary transition-colors flex items-center justify-center w-12 h-12 shadow-lg">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+<div class="text-center mt-3">
+<p class="font-metadata text-metadata text-outline text-[10px]">CineMind AI can make mistakes. Consider verifying movie availability.</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

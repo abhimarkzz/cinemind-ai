@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CineMind AI - My Cinema Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#e1e0ff",
+                        "error-container": "#93000a",
+                        "on-primary": "#3c0091",
+                        "outline": "#958ea0",
+                        "on-tertiary-container": "#560038",
+                        "secondary-container": "#3131c0",
+                        "on-primary-fixed": "#23005c",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c0c1ff",
+                        "inverse-primary": "#6d3bd7",
+                        "inverse-on-surface": "#283044",
+                        "primary": "#d0bcff",
+                        "tertiary": "#ffafd3",
+                        "surface": "#0b1326",
+                        "surface-container": "#171f33",
+                        "surface-variant": "#2d3449",
+                        "primary-fixed": "#e9ddff",
+                        "primary-container": "#a078ff",
+                        "outline-variant": "#494454",
+                        "tertiary-fixed": "#ffd8e7",
+                        "inverse-surface": "#dae2fd",
+                        "on-background": "#dae2fd",
+                        "on-secondary-fixed-variant": "#2f2ebe",
+                        "on-secondary-container": "#b0b2ff",
+                        "on-tertiary": "#620040",
+                        "surface-container-high": "#222a3d",
+                        "on-tertiary-fixed-variant": "#85145a",
+                        "surface-bright": "#31394d",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#d0bcff",
+                        "on-primary-container": "#340080",
+                        "surface-container-highest": "#2d3449",
+                        "surface-container-lowest": "#060e20",
+                        "surface-container-low": "#131b2e",
+                        "surface-dim": "#0b1326",
+                        "background": "#0b1326",
+                        "on-secondary-fixed": "#07006c",
+                        "on-error": "#690005",
+                        "surface-tint": "#d0bcff",
+                        "secondary": "#c0c1ff",
+                        "tertiary-container": "#e364a7",
+                        "on-surface-variant": "#cbc3d7",
+                        "tertiary-fixed-dim": "#ffafd3",
+                        "on-primary-fixed-variant": "#5516be",
+                        "on-surface": "#dae2fd",
+                        "on-tertiary-fixed": "#3d0026",
+                        "on-secondary": "#1000a9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "80px",
+                        "gutter": "24px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "content-margin": "40px"
+                    },
+                    "fontFamily": {
+                        "hero-title-mobile": ["Sora"],
+                        "headline-md": ["Sora"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Sora"],
+                        "hero-title": ["Sora"],
+                        "body-lg": ["Inter"],
+                        "metadata": ["Inter"]
+                    },
+                    "fontSize": {
+                        "hero-title-mobile": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "hero-title": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "metadata": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-surface');
+            min-height: 100vh;
+        }
+        .glass-panel {
+            background: rgba(23, 31, 51, 0.4); /* surface-container with opacity */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .ai-glow {
+            box-shadow: 0 0 40px rgba(208, 188, 255, 0.2); /* primary color glow */
+        }
+        .subtle-inner-glow {
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased font-body-md text-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="bg-surface/80 backdrop-blur-xl docked full-width top-0 sticky z-50 border-b border-white/10 shadow-[0_0_40px_rgba(208,188,255,0.1)] flex justify-between items-center w-full px-content-margin h-20">
+<div class="flex items-center gap-6">
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tighter">CineMind AI</span>
+<div class="hidden md:flex gap-8 ml-8">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors hover:bg-white/5 transition-all duration-300 font-headline-md text-headline-md" href="#">Discover</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors hover:bg-white/5 transition-all duration-300 font-headline-md text-headline-md" href="#">AI Copilot</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors hover:bg-white/5 transition-all duration-300 font-headline-md text-headline-md" href="#">Watchlist</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-headline-md text-headline-md" href="#">Profile</a> <!-- Active State Inferred -->
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">contrast</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden border border-white/10">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A cinematic, high-contrast portrait of a user avatar, evoking a moody, neon-lit sci-fi atmosphere. Deep purples and blues dominate the lighting, reflecting off a sleek, slightly futuristic visor or sunglasses. The overall aesthetic is mysterious and deeply embedded in the cinematic glassmorphism style of the interface, serving as a striking profile image." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK95pCMW_CTEK3Y0rPqR52z5RRibNXMgNW6fOeoFF5YXkI27YV-vYIWo7RW0ANtgc2ZMX9t49-p_ua6LP_XvfYnX9dxq9dfo11ipQu4ox0SFJkCj3AKuvEGxOFgsbX7NggSoApTQl2lq8sxTMk360A-ArVgnvBsK74oDIZwx-GJvt1WvLo24-kt6_aEQHV6273bfFiViZILDcJK8E12wesdXURCrKD0WFuV3I4VTC1NEhQErH4yy1Cdg"/>
+</div>
+</div>
+</nav>
+<!-- Main Content Container -->
+<main class="max-w-7xl mx-auto px-content-margin py-section-gap grid grid-cols-1 md:grid-cols-12 gap-gutter relative">
+<!-- Ambient Background Glow -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-primary/20 rounded-full blur-[120px] pointer-events-none -z-10 opacity-30"></div>
+<!-- Header Section (Spans full width) -->
+<header class="col-span-1 md:col-span-12 mb-stack-lg">
+<h1 class="font-hero-title text-hero-title text-on-surface mb-stack-sm">Your Cinema Profile</h1>
+<h2 class="font-headline-lg text-headline-lg text-primary ai-glow inline-block px-4 py-2 rounded-lg bg-surface-container-high/50 border border-primary/20 subtle-inner-glow">The Surrealist Architect</h2>
+</header>
+<!-- Stats Grid (Bento style) -->
+<section class="col-span-1 md:col-span-12 grid grid-cols-2 md:grid-cols-4 gap-gutter mb-section-gap">
+<!-- Stat Card 1 -->
+<div class="glass-panel rounded-xl p-6 flex flex-col justify-between hover:scale-[1.02] transition-transform duration-300">
+<div class="flex items-center gap-2 text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-[20px]">movie_filter</span>
+<span class="font-metadata text-metadata uppercase tracking-wider">Movies Watched</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-on-surface">37</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="glass-panel rounded-xl p-6 flex flex-col justify-between hover:scale-[1.02] transition-transform duration-300">
+<div class="flex items-center gap-2 text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+<span class="font-metadata text-metadata uppercase tracking-wider">Hours Watched</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-on-surface">112<span class="text-on-surface-variant text-body-lg ml-1">h</span></div>
+</div>
+<!-- Stat Card 3 -->
+<div class="glass-panel rounded-xl p-6 flex flex-col justify-between hover:scale-[1.02] transition-transform duration-300">
+<div class="flex items-center gap-2 text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-[20px]">category</span>
+<span class="font-metadata text-metadata uppercase tracking-wider">Favorite Genre</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-primary">Sci-Fi</div>
+</div>
+<!-- Stat Card 4 -->
+<div class="glass-panel rounded-xl p-6 flex flex-col justify-between hover:scale-[1.02] transition-transform duration-300">
+<div class="flex items-center gap-2 text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-[20px]">star_rate</span>
+<span class="font-metadata text-metadata uppercase tracking-wider">Average Rating</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-on-surface flex items-baseline">
+                    8.2<span class="text-on-surface-variant text-body-md ml-1">/10</span>
+</div>
+</div>
+</section>
+<!-- Main Dashboard Area - Asymmetric Layout -->
+<div class="col-span-1 md:col-span-12 grid grid-cols-1 md:grid-cols-12 gap-gutter mb-section-gap">
+<!-- Left Column: Personality & Watchlist (7 cols) -->
+<div class="col-span-1 md:col-span-7 flex flex-col gap-gutter">
+<!-- Cinema Personality Card -->
+<article class="glass-panel rounded-xl p-8 relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-50"></div>
+<div class="relative z-10 flex flex-col h-full justify-center">
+<div class="flex items-center gap-3 mb-stack-md">
+<span class="material-symbols-outlined text-primary text-[32px] ai-glow">psychology</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Cinema Personality</h3>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg leading-relaxed">
+                            As a <strong>Surrealist Architect</strong>, your tastes lean towards the complex and high-concept. You appreciate dense visual storytelling, non-linear narratives, and films that construct intricate, dreamlike worlds.
+                        </p>
+<div class="flex gap-4">
+<span class="px-3 py-1 rounded-full bg-surface-variant/50 border border-white/5 font-metadata text-metadata text-on-surface">Complex Narratives</span>
+<span class="px-3 py-1 rounded-full bg-surface-variant/50 border border-white/5 font-metadata text-metadata text-on-surface">High-Concept</span>
+<span class="px-3 py-1 rounded-full bg-surface-variant/50 border border-white/5 font-metadata text-metadata text-on-surface">Visual World-Building</span>
+</div>
+</div>
+</article>
+<!-- AI Watchlist Health -->
+<article class="glass-panel rounded-xl p-8 flex items-center justify-between">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-tertiary-container">health_and_safety</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">AI Watchlist Health</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">18 movies saved, 6 unwatched</p>
+</div>
+<div class="text-right flex flex-col items-end">
+<div class="flex items-center gap-2 text-primary bg-primary/10 px-4 py-2 rounded-lg border border-primary/20">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span class="font-body-md text-body-md font-semibold">3 short movies for tonight</span>
+</div>
+</div>
+</article>
+<!-- Longest Movie (Featured stat) -->
+<article class="glass-panel rounded-xl p-6 flex items-center gap-6 relative overflow-hidden">
+<div class="w-24 h-36 rounded-lg overflow-hidden shrink-0 border border-white/10 relative z-10">
+<img alt="Interstellar Poster" class="w-full h-full object-cover" data-alt="A cinematic poster for a grand sci-fi epic, reminiscent of Interstellar. Deep space vistas, a glowing wormhole, and a solitary astronaut figure silhouetted against a vast, starry expanse. The colors are deep obsidian blacks, vibrant primary purples, and stark white highlights, perfectly aligning with the glassmorphism UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8ABviGdxL5AQCJdqKNKLdRQaxfBdVAU6XB4h_gDlRSwF8lHq_C2o1-eydRipiV8bELxNUpd9z0q1dS5Tndg_xFc2-kOLpKTrnLUHxK9fUhIThUlGsSD-n_3WNUoh5aEUNbpLw-DVTDAe6nF14QCEHQa4eCPobfTEs4bJSUEbTrhKyIowvOJ7t_WdpGKzex8553CCSzMPNEqcD5L2XXA9p3Gt60x9sBc3GLbp8Wsfaj1ecemhm0J4Rlw"/>
+</div>
+<div class="relative z-10">
+<p class="font-metadata text-metadata text-on-surface-variant uppercase tracking-wider mb-2">Longest Movie Watched</p>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-1">Interstellar</h4>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">timelapse</span>
+<span class="font-body-md text-body-md">2h 49m</span>
+</div>
+</div>
+<!-- decorative background -->
+<div class="absolute right-0 top-0 bottom-0 w-1/2 bg-gradient-to-l from-surface-variant/30 to-transparent pointer-events-none"></div>
+</article>
+</div>
+<!-- Right Column: Visualizations (5 cols) -->
+<div class="col-span-1 md:col-span-5 flex flex-col gap-gutter">
+<!-- Genre Mix Radar Chart Placeholder -->
+<article class="glass-panel rounded-xl p-6 flex-1 flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Genre Mix</h3>
+<div class="flex-1 w-full flex items-center justify-center relative min-h-[250px]">
+<!-- Abstract representation of a radar chart using borders and spans for now -->
+<div class="absolute inset-0 flex items-center justify-center opacity-20">
+<div class="w-48 h-48 rounded-full border border-primary absolute"></div>
+<div class="w-32 h-32 rounded-full border border-primary absolute"></div>
+<div class="w-16 h-16 rounded-full border border-primary absolute"></div>
+<div class="w-full h-[1px] bg-primary absolute rotate-45"></div>
+<div class="w-full h-[1px] bg-primary absolute -rotate-45"></div>
+<div class="w-full h-[1px] bg-primary absolute"></div>
+<div class="w-[1px] h-full bg-primary absolute"></div>
+</div>
+<div class="relative z-10 w-full h-full flex items-center justify-center">
+<span class="font-metadata text-metadata text-primary ai-glow">AI Visualization Data</span>
+</div>
+</div>
+</article>
+<!-- Watching Activity Bar Chart Placeholder -->
+<article class="glass-panel rounded-xl p-6 h-[200px] flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Watching Activity</h3>
+<div class="flex-1 flex items-end justify-between gap-2 px-2">
+<!-- Mock bars -->
+<div class="w-full bg-surface-variant rounded-t-sm h-[20%] hover:bg-primary transition-colors"></div>
+<div class="w-full bg-surface-variant rounded-t-sm h-[40%] hover:bg-primary transition-colors"></div>
+<div class="w-full bg-surface-variant rounded-t-sm h-[70%] hover:bg-primary transition-colors"></div>
+<div class="w-full bg-primary/80 rounded-t-sm h-[90%] ai-glow"></div> <!-- current/peak -->
+<div class="w-full bg-surface-variant rounded-t-sm h-[50%] hover:bg-primary transition-colors"></div>
+<div class="w-full bg-surface-variant rounded-t-sm h-[30%] hover:bg-primary transition-colors"></div>
+<div class="w-full bg-surface-variant rounded-t-sm h-[60%] hover:bg-primary transition-colors"></div>
+</div>
+</article>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full py-stack-lg border-t border-white/5 flex flex-col items-center gap-stack-md px-content-margin">
+<div class="font-headline-md text-headline-md text-on-surface text-center mb-stack-sm">CineMind AI</div>
+<div class="flex gap-6 mb-stack-md">
+<a class="font-metadata text-metadata text-on-surface-variant hover:text-primary underline decoration-primary opacity-80 hover:opacity-100" href="#">Privacy</a>
+<a class="font-metadata text-metadata text-on-surface-variant hover:text-primary underline decoration-primary opacity-80 hover:opacity-100" href="#">Terms</a>
+<a class="font-metadata text-metadata text-on-surface-variant hover:text-primary underline decoration-primary opacity-80 hover:opacity-100" href="#">AI Methodology</a>
+<a class="font-metadata text-metadata text-on-surface-variant hover:text-primary underline decoration-primary opacity-80 hover:opacity-100" href="#">Contact</a>
+</div>
+<p class="font-metadata text-metadata text-on-surface-variant text-center">© 2024 CineMind AI. Your Cinema Personality: The Surrealist Architect.</p>
+</footer>
+</body></html>

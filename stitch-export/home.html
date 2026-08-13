@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CineMind AI - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#e1e0ff",
+                        "error-container": "#93000a",
+                        "on-primary": "#3c0091",
+                        "outline": "#958ea0",
+                        "on-tertiary-container": "#560038",
+                        "secondary-container": "#3131c0",
+                        "on-primary-fixed": "#23005c",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c0c1ff",
+                        "inverse-primary": "#6d3bd7",
+                        "inverse-on-surface": "#283044",
+                        "primary": "#d0bcff",
+                        "tertiary": "#ffafd3",
+                        "surface": "#0b1326",
+                        "surface-container": "#171f33",
+                        "surface-variant": "#2d3449",
+                        "primary-fixed": "#e9ddff",
+                        "primary-container": "#a078ff",
+                        "outline-variant": "#494454",
+                        "tertiary-fixed": "#ffd8e7",
+                        "inverse-surface": "#dae2fd",
+                        "on-background": "#dae2fd",
+                        "on-secondary-fixed-variant": "#2f2ebe",
+                        "on-secondary-container": "#b0b2ff",
+                        "on-tertiary": "#620040",
+                        "surface-container-high": "#222a3d",
+                        "on-tertiary-fixed-variant": "#85145a",
+                        "surface-bright": "#31394d",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#d0bcff",
+                        "on-primary-container": "#340080",
+                        "surface-container-highest": "#2d3449",
+                        "surface-container-lowest": "#060e20",
+                        "surface-container-low": "#131b2e",
+                        "surface-dim": "#0b1326",
+                        "background": "#0b1326",
+                        "on-secondary-fixed": "#07006c",
+                        "on-error": "#690005",
+                        "surface-tint": "#d0bcff",
+                        "secondary": "#c0c1ff",
+                        "tertiary-container": "#e364a7",
+                        "on-surface-variant": "#cbc3d7",
+                        "tertiary-fixed-dim": "#ffafd3",
+                        "on-primary-fixed-variant": "#5516be",
+                        "on-surface": "#dae2fd",
+                        "on-tertiary-fixed": "#3d0026",
+                        "on-secondary": "#1000a9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "80px",
+                        "gutter": "24px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "content-margin": "40px"
+                    },
+                    "fontFamily": {
+                        "hero-title-mobile": ["Sora"],
+                        "headline-md": ["Sora"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Sora"],
+                        "hero-title": ["Sora"],
+                        "body-lg": ["Inter"],
+                        "metadata": ["Inter"]
+                    },
+                    "fontSize": {
+                        "hero-title-mobile": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "hero-title": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "metadata": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+        .ai-pulse {
+            animation: pulse-glow 3s infinite alternate;
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 20px rgba(208, 188, 255, 0.1); }
+            100% { box-shadow: 0 0 60px rgba(208, 188, 255, 0.3); }
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden min-h-screen">
+<!-- TopNavBar -->
+<nav class="bg-surface/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-[0_0_40px_rgba(208,188,255,0.1)] flex justify-between items-center w-full px-content-margin h-20">
+<div class="flex items-center gap-stack-lg">
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tighter">CineMind AI</span>
+<div class="hidden md:flex gap-stack-md ml-8">
+<a class="text-primary border-b-2 border-primary pb-1 font-body-md text-body-md hover:bg-white/5 transition-all duration-300 scale-95 active:scale-90 transition-transform" href="#">Discover</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md hover:bg-white/5 transition-all duration-300 scale-95 active:scale-90 transition-transform" href="#">AI Copilot</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md hover:bg-white/5 transition-all duration-300 scale-95 active:scale-90 transition-transform" href="#">Watchlist</a>
+</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors hover:bg-white/5 transition-all duration-300 p-2 rounded-full scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors hover:bg-white/5 transition-all duration-300 p-2 rounded-full scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="contrast">contrast</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant hover:bg-white/5 transition-all duration-300 scale-95 active:scale-90 transition-transform cursor-pointer">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A close-up cinematic portrait of a user profile avatar. The lighting is dramatic, high-contrast, echoing film noir or a moody sci-fi setting. The subject has an intense, thoughtful expression. Dark background with subtle neon blue highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAToBYAhkGHQNDvzLRZ5d29PckyTgu5AVM42e997i4jF76Hlgn_lanRFRQTxIuBQVOvGX5qWoWRYcgid67cfOtyj5QQSGhyto8UONIxUlHD_xybTJsArpO2deq_hNgooZWudVb6oMdeB7fliG6KF0m-UyUnkPX4RMzuU1I33TbY2iPreb0HxRrLb336Y6tcziLSfjaV4s1pYuMfUZ-IVZPmh-1OiNCmmI_OApPrqgWKmHOKPppR_btC4Q"/>
+</div>
+</div>
+</nav>
+<main class="w-full">
+<!-- Cinematic Hero -->
+<section class="relative w-full h-[716px] md:h-[819px] flex items-end pb-section-gap">
+<!-- Background Image -->
+<div class="absolute inset-0 bg-cover bg-center w-full h-full z-0" data-alt="A breathtaking, cinematic ultra-wide shot of deep space exploration. A massive, glowing wormhole or cosmic anomaly dominates the sky above a rugged, icy alien landscape. A small, detailed spacecraft is silhouetted against the blinding light. Intense, high-fidelity visual effects, deep blacks contrasting with vibrant cosmic purples and blinding white. Moody, awe-inspiring, and vast scale." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD7UF9_Kw_JVnUO5yCco0YRssCQO89Pla8Z9_q-TtCD-DftZ1esjiXt_KxZmQZqCzIkKOzyKEW6fF0zRO4RwCp3Upv0D4yRKGbGxefKfi6GbnFQvPAgwkpNv3L6e7QW46oNxQg4cYbjLTQUem3nN7vT51wx5lHYj2YRbYG_4bcKhjm5he4FcGTtbIrKPIqM9Y69KRoSzEJpTcoJEg1Gcs7h_zyDuCYRX5mMLHVE0H5WS4EH8fG9uuK8fA')"></div>
+<!-- Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent z-10"></div>
+<div class="relative z-20 px-content-margin w-full max-w-7xl mx-auto flex flex-col gap-stack-md">
+<div class="flex items-center gap-3 mb-2">
+<span class="bg-primary/20 text-primary font-metadata text-metadata px-3 py-1 rounded-full border border-primary/30 flex items-center gap-1 ai-pulse">
+<span class="material-symbols-outlined text-[14px]">psychology</span> AI Pick
+                    </span>
+<span class="font-body-md text-on-surface-variant">Matches your love for deep space exploration</span>
+</div>
+<h1 class="font-hero-title-mobile text-hero-title-mobile md:font-hero-title md:text-hero-title text-on-surface">Interstellar</h1>
+<div class="flex items-center gap-4 text-body-md text-on-surface-variant font-body-md">
+<span class="flex items-center gap-1 text-tertiary font-bold"><span class="material-symbols-outlined text-[18px]">star</span> 9.2</span>
+<span>2014</span>
+<span>2h 49m</span>
+<span>Sci-Fi, Drama</span>
+</div>
+<div class="flex flex-wrap gap-4 mt-4">
+<button class="bg-gradient-to-r from-primary to-inverse-primary text-on-primary font-body-md font-semibold px-6 py-3 rounded-full flex items-center gap-2 hover:scale-105 transition-transform shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]">
+<span class="material-symbols-outlined">play_arrow</span> Watch Trailer
+                    </button>
+<button class="glass-panel bg-surface/30 text-on-surface font-body-md px-6 py-3 rounded-full hover:bg-surface/50 transition-colors flex items-center gap-2">
+                        View Details
+                    </button>
+<button class="glass-panel bg-surface/30 text-on-surface font-body-md p-3 rounded-full hover:bg-surface/50 transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="glass-panel bg-primary-container/20 text-primary font-body-md p-3 rounded-full border border-primary/30 hover:bg-primary-container/40 transition-colors tooltip relative group">
+<span class="material-symbols-outlined">forum</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Search / Input -->
+<section class="px-content-margin -mt-8 relative z-30 flex justify-center w-full">
+<div class="w-full max-w-3xl glass-panel bg-surface-container/60 rounded-[2rem] p-4 flex items-center shadow-lg border border-white/10 group focus-within:border-primary/50 focus-within:shadow-[0_0_30px_rgba(208,188,255,0.2)] transition-all">
+<span class="material-symbols-outlined text-outline ml-2 mr-4 text-[28px] group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-transparent border-none text-body-lg text-on-surface placeholder-on-surface-variant focus:ring-0 outline-none h-12" placeholder="What do you feel like watching? Try 'a gritty 90s thriller'..." type="text"/>
+<button class="bg-surface-variant p-3 rounded-full hover:bg-surface-bright transition-colors ml-2">
+<span class="material-symbols-outlined text-primary">mic</span>
+</button>
+</div>
+</section>
+<div class="px-content-margin py-section-gap flex flex-col gap-section-gap max-w-7xl mx-auto">
+<!-- AI Picks -->
+<section>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-stack-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[32px]">auto_awesome</span> AI Picks For You
+                </h2>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-gutter">
+<!-- Card 1 -->
+<div class="group relative aspect-[2/3] rounded-xl overflow-hidden cursor-pointer">
+<img alt="Movie poster" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A highly detailed movie poster featuring a solitary figure standing in a vast, sun-drenched desert landscape. The atmosphere is surreal and epic, with colossal, strange metallic structures hovering in the hazy sky. Cinematic lighting, rich ochre and deep blue tones, reminiscent of high-budget sci-fi art." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuVYf5FkfM8IWk4M9LAhmbXiib5GakYvt3EHPPfsH-viuy2IPYwiZMRRyzHU03qdYoD03wFV7gKy-yq2W-Yg-d8d-k6SvMJ_-j7t1LIHfnVgtHJhnMUDhP361UobvQ8Otr0YEgOUrfcvt7BxUXypMpu4bvHD_ts02pDl26k1JqZ4ociAtObSd8_1HI3lrooPfXAb6mcrNuaI8k9TDCSE0ClhsbuZZWVgzzrDO8EIP55N8mnfveoWY43A"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute top-2 right-2 glass-panel bg-surface/50 rounded-full px-2 py-1 font-metadata text-metadata text-primary border border-primary/30 flex items-center gap-1">
+                           94% Match
+                        </div>
+<div class="absolute bottom-0 left-0 p-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+<h3 class="font-body-lg text-body-lg font-bold text-on-surface">Dune</h3>
+<p class="font-metadata text-metadata text-on-surface-variant mt-1">Sci-Fi • Adventure</p>
+</div>
+<div class="absolute inset-0 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.05)] rounded-xl group-hover:shadow-[inset_0_0_0_1px_rgba(208,188,255,0.3)] pointer-events-none transition-shadow"></div>
+</div>
+<!-- Card 2 -->
+<div class="group relative aspect-[2/3] rounded-xl overflow-hidden cursor-pointer">
+<img alt="Movie poster" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A moody, neo-noir cinematic poster. A detective silhouette in a rain-slicked cyberpunk alleyway, illuminated by stark neon lights in pinks and blues. Reflections in puddles. High contrast, atmospheric, resembling a gritty, futuristic thriller." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiyTDjMWzp0-4ces5zMOC4AVl4xAf9rs1gPdX25AYHuPvjiGb1s9u5vOZ6GF4yGRilJo8EFw-U-_z-CyOfJmn7QorR3ZTLQk8rvvW4bgLaFUGGlFrMfsNdl2JAZ3QTvgDY9XDVIW1oNZwqMUxmgha9DozfGF6Qtn1ifLm3C3ACvKaAu-mMAq8udwjcQWmqQL9iTYwnw4a4ElayRdihrWGh5uEE9s_94goAdNcGJsGp5RE2vtqpELk9Qg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute top-2 right-2 glass-panel bg-surface/50 rounded-full px-2 py-1 font-metadata text-metadata text-primary border border-primary/30 flex items-center gap-1">
+                           89% Match
+                        </div>
+<div class="absolute bottom-0 left-0 p-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+<h3 class="font-body-lg text-body-lg font-bold text-on-surface">Blade Runner 2049</h3>
+<p class="font-metadata text-metadata text-on-surface-variant mt-1">Sci-Fi • Mystery</p>
+</div>
+<div class="absolute inset-0 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.05)] rounded-xl group-hover:shadow-[inset_0_0_0_1px_rgba(208,188,255,0.3)] pointer-events-none transition-shadow"></div>
+</div>
+<!-- Card 3 -->
+<div class="group relative aspect-[2/3] rounded-xl overflow-hidden cursor-pointer hidden md:block">
+<img alt="Movie poster" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A surreal movie poster featuring an impossibly structured, multi-level city folding in on itself, reminiscent of an Escher painting but photorealistic. Dreamlike lighting, muted tones with sudden sharp contrasts, conveying psychological complexity and mind-bending architecture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIfe6pJtYFlC3-KHT2j1qc5BXi_rXRoj9xiXJgdY5raqYwKjFVXjSfSTMWkEjPAr7kbXw-yAPouK6RbX-X1PcvDCLJyVZX1Sgk0SFK98v6JZhI8fuJz2AWjWemXL4oxiKXF2Yy5Rjm4d1C7OfyOPFCnhn2D2BQ0RcBmMFNEpEXQNdmFH2_QaVqTZ8ESixDXIMOumI8Ph6L0TEBwsEZedrH-UwoFsj0QYv8q_iSKfzqgrnMNJxNOiRXyA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute top-2 right-2 glass-panel bg-surface/50 rounded-full px-2 py-1 font-metadata text-metadata text-primary border border-primary/30 flex items-center gap-1">
+                           85% Match
+                        </div>
+<div class="absolute bottom-0 left-0 p-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+<h3 class="font-body-lg text-body-lg font-bold text-on-surface">Inception</h3>
+<p class="font-metadata text-metadata text-on-surface-variant mt-1">Action • Sci-Fi</p>
+</div>
+<div class="absolute inset-0 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.05)] rounded-xl group-hover:shadow-[inset_0_0_0_1px_rgba(208,188,255,0.3)] pointer-events-none transition-shadow"></div>
+</div>
+</div>
+</section>
+<!-- Mood Discovery -->
+<section>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-stack-lg">Mood Discovery</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<div class="glass-panel bg-surface-container/40 p-6 rounded-2xl flex flex-col items-center justify-center gap-4 hover:bg-surface-container-high transition-colors cursor-pointer group border border-white/5 hover:border-primary/30">
+<span class="text-4xl group-hover:scale-110 transition-transform">🧠</span>
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Mind-bending</span>
+</div>
+<div class="glass-panel bg-surface-container/40 p-6 rounded-2xl flex flex-col items-center justify-center gap-4 hover:bg-surface-container-high transition-colors cursor-pointer group border border-white/5 hover:border-primary/30">
+<span class="text-4xl group-hover:scale-110 transition-transform">🚀</span>
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Adventurous</span>
+</div>
+<div class="glass-panel bg-surface-container/40 p-6 rounded-2xl flex flex-col items-center justify-center gap-4 hover:bg-surface-container-high transition-colors cursor-pointer group border border-white/5 hover:border-primary/30">
+<span class="text-4xl group-hover:scale-110 transition-transform">🌑</span>
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Atmospheric</span>
+</div>
+<div class="glass-panel bg-surface-container/40 p-6 rounded-2xl flex flex-col items-center justify-center gap-4 hover:bg-surface-container-high transition-colors cursor-pointer group border border-white/5 hover:border-primary/30">
+<span class="text-4xl group-hover:scale-110 transition-transform">🕵️‍♂️</span>
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Gritty Mystery</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full py-stack-lg border-t border-white/5 flex flex-col items-center gap-stack-md px-content-margin">
+<div class="font-headline-md text-headline-md text-on-surface font-bold tracking-tighter">CineMind AI</div>
+<div class="flex flex-wrap justify-center gap-stack-md">
+<a class="font-metadata text-metadata text-on-surface-variant hover:text-primary underline decoration-primary opacity-80 hover:opacity-100 transition-all" href="#">Privacy</a>
+<a class="font-metadata text-metadata text-on-surface-variant hover:text-primary underline decoration-primary opacity-80 hover:opacity-100 transition-all" href="#">Terms</a>
+<a class="font-metadata text-metadata text-on-surface-variant hover:text-primary underline decoration-primary opacity-80 hover:opacity-100 transition-all" href="#">AI Methodology</a>
+<a class="font-metadata text-metadata text-on-surface-variant hover:text-primary underline decoration-primary opacity-80 hover:opacity-100 transition-all" href="#">Contact</a>
+</div>
+<p class="font-metadata text-metadata text-on-surface-variant mt-4 text-center">
+            © 2024 CineMind AI. Your Cinema Personality: The Surrealist Architect.
+        </p>
+</footer>
+</body></html>
