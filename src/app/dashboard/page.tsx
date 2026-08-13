@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { MovieCard } from "@/components/MovieCard";
+import { PosterImage } from "@/components/PosterImage";
 import { useWatchlist } from "@/lib/watchlist";
+import { PROFILE_IMAGE } from "@/lib/images";
 import { movies } from "@/lib/movies";
 
 export default function DashboardPage() {
@@ -22,8 +24,8 @@ export default function DashboardPage() {
       <div className="glass-panel bg-surface-container/40 rounded-2xl p-6 md:p-8 mb-12 md:mb-section-gap border border-white/10">
         <div className="flex flex-col md:flex-row items-start md:items-center gap-stack-lg">
           <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-primary/40 shadow-[0_0_30px_rgba(208,188,255,0.2)]">
-            <img
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAToBYAhkGHQNDvzLRZ5d29PckyTgu5AVM42e997i4jF76Hlgn_lanRFRQTxIuBQVOvGX5qWoWRYcgid67cfOtyj5QQSGhyto8UONIxUlHD_xybTJsArpO2deq_hNgooZWudVb6oMdeB7fliG6KF0m-UyUnkPX4RMzuU1I33TbY2iPreb0HxRrLb336Y6tcziLSfjaV4s1pYuMfUZ-IVZPmh-1OiNCmmI_OApPrqgWKmHOKPppR_btC4Q"
+            <PosterImage
+              src={PROFILE_IMAGE}
               alt="Profile"
               className="w-full h-full object-cover"
             />
@@ -102,10 +104,11 @@ export default function DashboardPage() {
               key={movie.id}
               className="glass-panel bg-surface-container/40 rounded-xl p-4 flex items-center gap-stack-md border border-white/5 hover:border-primary/20 transition-colors"
             >
-              <Link href={`/movie/${movie.id}`}>
-                <img
+              <Link href={`/movie/${movie.id}/`}>
+                <PosterImage
                   src={movie.poster}
                   alt={movie.title}
+                  title={movie.title}
                   className="w-14 h-20 md:w-16 md:h-24 object-cover rounded-lg hover:scale-105 transition-transform"
                 />
               </Link>

@@ -13,9 +13,34 @@ const API_KEY = process.env.TMDB_API_KEY || process.env.NEXT_PUBLIC_TMDB_API_KEY
 const BASE = "https://api.themoviedb.org/3";
 const IMG = "https://image.tmdb.org/t/p";
 
-function img(path, size = "w500") {
-  return path ? `${IMG}/${size}${path}` : null;
+function tmdbUrl(path, size = "w500") {
+  if (!path) return "";
+  if (path.startsWith("http")) return path;
+  const clean = path.startsWith("/") ? path : `/${path}`;
+  // API returns /file.jpg — don't double-prefix size
+  if (clean.startsWith(`/${size}/`)) return `${IMG}${clean}`;
+  return `${IMG}/${size}${clean}`;
 }
+
+const STITCH = {
+  interstellar:
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuD7UF9_Kw_JVnUO5yCco0YRssCQO89Pla8Z9_q-TtCD-DftZ1esjiXt_KxZmQZqCzIkKOzyKEW6fF0zRO4RwCp3Upv0D4yRKGbGxefKfi6GbnFQvPAgwkpNv3L6e7QW46oNxQg4cYbjLTQUem3nN7vT51wx5lHYj2YRbYG_4bcKhjm5he4FcGTtbIrKPIqM9Y69KRoSzEJpTcoJEg1Gcs7h_zyDuCYRX5mMLHVE0H5WS4EH8fG9uuK8fA",
+  dune: "https://lh3.googleusercontent.com/aida-public/AB6AXuBuVYf5FkfM8IWk4M9LAhmbXiib5GakYvt3EHPPfsH-viuy2IPYwiZMRRyzHU03qdYoD03wFV7gKy-yq2W-Yg-d8d-k6SvMJ_-j7t1LIHfnVgtHJhnMUDhP361UobvQ8Otr0YEgOUrfcvt7BxUXypMpu4bvHD_ts02pDl26k1JqZ4ociAtObSd8_1HI3lrooPfXAb6mcrNuaI8k9TDCSE0ClhsbuZZWVgzzrDO8EIP55N8mnfveoWY43A",
+  bladeRunner2049:
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuAiyTDjMWzp0-4ces5zMOC4AVl4xAf9rs1gPdX25AYHuPvjiGb1s9u5vOZ6GF4yGRilJo8EFw-U-_z-CyOfJmn7QorR3ZTLQk8rvvW4bgLaFUGGlFrMfsNdl2JAZ3QTvgDY9XDVIW1oNZwqMUxmgha9DozfGF6Qtn1ifLm3C3ACvKaAu-mMAq8udwjcQWmqQL9iTYwnw4a4ElayRdihrWGh5uEE9s_94goAdNcGJsGp5RE2vtqpELk9Qg",
+  inception:
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuCIfe6pJtYFlC3-KHT2j1qc5BXi_rXRoj9xiXJgdY5raqYwKjFVXjSfSTMWkEjPAr7kbXw-yAPouK6RbX-X1PcvDCLJyVZX1Sgk0SFK98v6JZhI8fuJz2AWjWemXL4oxiKXF2Yy5Rjm4d1C7OfyOPFCnhn2D2BQ0RcBmMFNEpEXQNdmFH2_QaVqTZ8ESixDXIMOumI8Ph6L0TEBwsEZedrH-UwoFsj0QYv8q_iSKfzqgrnMNJxNOiRXyA",
+  arrival:
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuDxE6fZGgr5kqHlK5aakH-IIaPYYai66nvmKHA3odC3cAVKW88u1KjCHIVOWIg3RMK28l7Ob5E8ADXAlKHcvPLZbGlPNn7JcbzbLhEPyv1A_MyX-gZVuumOOZDq79NPHh2VHIx2aVC9T5qmM5L5sRNZIGfOx5WiAF4BLQn1inf2p4Cq4udZ9K3AnrK7V4roHT1bCocXDxlTE9cg-RunkNS5RV3a_QgnFhS6jw219clUMy_yFKQorHDeiA",
+  exMachina:
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuD0PY148NZstxEnbqL7nFL1TBXnh7SiLxdnfZ5X6CVSGSFiG7P2Zt5YrB1Lzpnxc1QZi8AJj8uCJRN7Wsynh-td25Eg9oc5HZjzabKQcSGabgvnDLzboBhAoHPHtktxfO9UsJ5_AGT5L9rjSPSuQZbWcH2R06pMnznzhwAjFAP5PzpafthWRm6DbPO6gHvj63UveAnV1DITcSlLh8X01ZBl4qF5YEeij2H1OaSfHAMpxCiZa65Jnd41PA",
+  matrix:
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuDGIX7LZFIFDDmK6LOe7fyhmr8B39CsJ8JQYGWqLaYJc_NOWU6qYlpwKs5WRir_lauRx3fRZesqjIPmDhYqod7W2jAv3up7FeP8cyFSePH7eFUZJbkOwVMphWt33DBLOw2ym4P9PwyGaDv5pVNk0dNP8eZ5CxA40zpgQfOHMdkXT7XZnVQEjhWOi1yFu4huLRx4JomsVViOwHdcyT3YCZjWBevJifsP2dHKvUU1hR-XzL8lVNGw_DDARQ",
+  gravity:
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuD13btCbL_2dP8yYMAoqoGBqA8L2kMLEFgwjtj6jDSweEeUqaj-KkZD2MBh9ie8cA3Cd8LwdnwS3HYHD3RZlFEKpopFagY4EpM7U8xFIwYf_K6FdUoa3W_3ltBsLD3ewpq0X_3LwZtJID4klRTJ44U2wZKjZWWEgqOU6fWg7PRUM54e-o2NtFyoK7GMuXYlGyepuQjleL4UP4Bsfj0XOejAvrivGghi7IYuzgsRtuKgQf7CZzeY5b8ZjQ",
+  profile:
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuAToBYAhkGHQNDvzLRZ5d29PckyTgu5AVM42e997i4jF76Hlgn_lanRFRQTxIuBQVOvGX5qWoWRYcgid67cfOtyj5QQSGhyto8UONIxUlHD_xybTJsArpO2deq_hNgooZWudVb6oMdeB7fliG6KF0m-UyUnkPX4RMzuU1I33TbY2iPreb0HxRrLb336Y6tcziLSfjaV4s1pYuMfUZ-IVZPmh-1OiNCmmI_OApPrqgWKmHOKPppR_btC4Q",
+};
 
 function slugify(title) {
   return title
@@ -41,8 +66,8 @@ const FALLBACK = [
     genres: ["Sci-Fi", "Drama"],
     match: 98,
     trending: true,
-    posterPath: "/w500/gEU2QniE6E77NI6CUCUmg5EN0G0.jpg",
-    backdropPath: "/original/628Dep6AxEtDxjZoGP78TSOx7LW.jpg",
+    poster: STITCH.interstellar,
+    image: STITCH.interstellar,
     synopsis:
       "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
     director: "Christopher Nolan",
@@ -57,8 +82,8 @@ const FALLBACK = [
     genres: ["Sci-Fi", "Adventure"],
     match: 94,
     trending: true,
-    posterPath: "/w500/d5NX3KkBHeMXMI4dG3e7wi1lhAU.jpg",
-    backdropPath: "/original/jYr2kWDQV41iGG3FBJ4o0mC1TVf.jpg",
+    poster: STITCH.dune,
+    image: STITCH.dune,
     synopsis:
       "Paul Atreides leads nomadic tribes in a battle to control the desert planet Arrakis.",
     director: "Denis Villeneuve",
@@ -72,8 +97,8 @@ const FALLBACK = [
     genres: ["Sci-Fi", "Mystery"],
     match: 89,
     trending: true,
-    posterPath: "/w500/gajva2Dljws8R5sImeyPM9ewRWN.jpg",
-    backdropPath: "/original/enWji9cMGnb5HpEg3R2f1UwbBKw.jpg",
+    poster: STITCH.bladeRunner2049,
+    image: STITCH.bladeRunner2049,
     synopsis:
       "Young blade runner K's discovery leads him to track down former blade runner Rick Deckard.",
     director: "Denis Villeneuve",
@@ -86,8 +111,8 @@ const FALLBACK = [
     rating: 8.4,
     genres: ["Action", "Sci-Fi"],
     match: 85,
-    posterPath: "/w500/edv5CWhvXQx0ifYwVFVe8aMjXIm.jpg",
-    backdropPath: "/original/s3TBrRGB1iav7gFOCNx3hKtGuIq.jpg",
+    poster: STITCH.inception,
+    image: STITCH.inception,
     synopsis:
       "A thief who steals corporate secrets through dream-sharing technology is given the inverse task of planting an idea.",
     director: "Christopher Nolan",
@@ -101,8 +126,8 @@ const FALLBACK = [
     genres: ["Sci-Fi", "Drama"],
     match: 91,
     hiddenGem: true,
-    posterPath: "/w500/x2FJ7tcl6MmjWzYgU2xL7L1WxR6.jpg",
-    backdropPath: "/original/xZFONXj3yT2w9HoTw2P5o0j4O4V.jpg",
+    poster: STITCH.arrival,
+    image: STITCH.arrival,
     synopsis:
       "A linguist works with the military to communicate with alien lifeforms after twelve mysterious spacecraft appear.",
     director: "Denis Villeneuve",
@@ -116,8 +141,8 @@ const FALLBACK = [
     genres: ["Sci-Fi", "Thriller"],
     match: 87,
     hiddenGem: true,
-    posterPath: "/w500/bNC7JExvjaRM0QA5Om5sCZ0t1Kk.jpg",
-    backdropPath: "/original/xoXDgWLl24E3ixo8RKhVeeMpM3.jpg",
+    poster: STITCH.exMachina,
+    image: STITCH.exMachina,
     synopsis:
       "A young programmer is selected to evaluate the human qualities of a highly advanced humanoid A.I.",
     director: "Alex Garland",
@@ -131,8 +156,8 @@ const FALLBACK = [
     genres: ["Action", "Sci-Fi"],
     match: 88,
     trending: true,
-    posterPath: "/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",
-    backdropPath: "/original/icmmLn4CWA1tPpCbLHBp0HlwID.jpg",
+    poster: STITCH.matrix,
+    image: STITCH.matrix,
     synopsis:
       "A computer hacker learns about the true nature of his reality and his role in the war against its controllers.",
     director: "Lana & Lilly Wachowski",
@@ -145,8 +170,8 @@ const FALLBACK = [
     rating: 7.2,
     genres: ["Sci-Fi", "Drama"],
     match: 82,
-    posterPath: "/w500/uQp2mi7S14wP76MLmadag7z0TxI.jpg",
-    backdropPath: "/original/7hSkQsaj0e4Bn7hH2JDyz8zz8G9.jpg",
+    poster: STITCH.gravity,
+    image: STITCH.gravity,
     synopsis:
       "Two astronauts work together to survive after an accident leaves them adrift in space.",
     director: "Alfonso Cuarón",
@@ -160,8 +185,8 @@ const FALLBACK = [
     genres: ["Sci-Fi", "Adventure"],
     match: 96,
     trending: true,
-    posterPath: "/w500/1pdfLvkbY9ohJlFzZR86Iz6CaUq.jpg",
-    backdropPath: "/original/xOMo8BRK7PfeJv9JC4ua5zXPebG.jpg",
+    poster: STITCH.dune,
+    image: STITCH.interstellar,
     synopsis:
       "Paul Atreides unites with Chani and the Fremen while seeking revenge against those who destroyed his family.",
     director: "Denis Villeneuve",
@@ -175,8 +200,8 @@ const FALLBACK = [
     genres: ["Sci-Fi", "Mystery"],
     match: 84,
     hiddenGem: true,
-    posterPath: "/w500/63N9uy8II9MHA2DEm3QJ4M2KX3Q.jpg",
-    backdropPath: "/original/kGzFbGhp99zva6oZdfWz03Y25c.jpg",
+    poster: STITCH.bladeRunner2049,
+    image: STITCH.bladeRunner2049,
     synopsis:
       "A blade runner must pursue and terminate four replicants who stole a ship in space and have returned to Earth.",
     director: "Ridley Scott",
@@ -190,8 +215,8 @@ const FALLBACK = [
     genres: ["Sci-Fi", "Thriller"],
     match: 86,
     hiddenGem: true,
-    posterPath: "/w500/vfrQkZPIxq6Kba77q6RxOcMCTqb.jpg",
-    backdropPath: "/original/amrudD8MDescK1CsXsYFqHaP2iu.jpg",
+    poster: STITCH.exMachina,
+    image: STITCH.arrival,
     synopsis:
       "The crew of a commercial spacecraft encounters a deadly lifeform after investigating an unknown transmission.",
     director: "Ridley Scott",
@@ -205,8 +230,8 @@ const FALLBACK = [
     genres: ["Sci-Fi", "Mystery"],
     match: 90,
     hiddenGem: true,
-    posterPath: "/w500/6SfS5-50IP0d11OcXj2_Bsq0gJc.jpg",
-    backdropPath: "/original/xwrvahgcGz2irM1778xNxzC1T2q.jpg",
+    poster: STITCH.interstellar,
+    image: STITCH.interstellar,
     synopsis:
       "Humanity finds a mysterious object buried beneath the lunar surface and sets off to find its origins.",
     director: "Stanley Kubrick",
@@ -236,8 +261,8 @@ function toMovie(raw, extra = {}) {
     rating,
     genres: genres.length ? genres.slice(0, 3) : ["Sci-Fi"],
     match,
-    image: img(raw.backdrop_path, "original") || img(raw.poster_path, "w780") || "",
-    poster: img(raw.poster_path, "w500") || "",
+    image: tmdbUrl(raw.backdrop_path, "original") || tmdbUrl(raw.poster_path, "w780") || "",
+    poster: tmdbUrl(raw.poster_path, "w500") || "",
     synopsis: raw.overview || "No synopsis available.",
     director: extra.director || "—",
     aiReason: extra.aiReason,
@@ -303,32 +328,24 @@ async function syncFromApi() {
 }
 
 function syncFromFallback() {
-  console.log("No TMDB_API_KEY — using curated fallback catalog.");
-  return FALLBACK.map((f) => {
-    const poster = f.posterPath.startsWith("http")
-      ? f.posterPath
-      : `${IMG}${f.posterPath}`;
-    const image = f.backdropPath.startsWith("http")
-      ? f.backdropPath
-      : `${IMG}${f.backdropPath.replace("/original", "/original")}`;
-    return {
-      id: slugify(f.title),
-      tmdbId: f.tmdbId,
-      title: f.title,
-      year: f.year,
-      duration: f.duration,
-      rating: f.rating,
-      genres: f.genres,
-      match: f.match,
-      image: image.includes("image.tmdb.org") ? image : poster,
-      poster,
-      synopsis: f.synopsis,
-      director: f.director,
-      aiReason: f.aiReason,
-      trending: f.trending ?? false,
-      hiddenGem: f.hiddenGem ?? false,
-    };
-  });
+  console.log("No TMDB_API_KEY — using curated Stitch image catalog.");
+  return FALLBACK.map((f) => ({
+    id: slugify(f.title),
+    tmdbId: f.tmdbId,
+    title: f.title,
+    year: f.year,
+    duration: f.duration,
+    rating: f.rating,
+    genres: f.genres,
+    match: f.match,
+    image: f.image || f.poster,
+    poster: f.poster,
+    synopsis: f.synopsis,
+    director: f.director,
+    aiReason: f.aiReason,
+    trending: f.trending ?? false,
+    hiddenGem: f.hiddenGem ?? false,
+  }));
 }
 
 async function main() {

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { PosterImage } from "@/components/PosterImage";
+import { PROFILE_IMAGE } from "@/lib/images";
 
 const links = [
   { href: "/", label: "Home" },
@@ -76,10 +78,10 @@ export function Navbar() {
           href="/dashboard"
           className="w-9 h-9 md:w-10 md:h-10 rounded-full overflow-hidden border-2 border-primary/30 hover:border-primary/60 transition-colors"
         >
-          <img
+          <PosterImage
             alt="User profile"
             className="w-full h-full object-cover"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAToBYAhkGHQNDvzLRZ5d29PckyTgu5AVM42e997i4jF76Hlgn_lanRFRQTxIuBQVOvGX5qWoWRYcgid67cfOtyj5QQSGhyto8UONIxUlHD_xybTJsArpO2deq_hNgooZWudVb6oMdeB7fliG6KF0m-UyUnkPX4RMzuU1I33TbY2iPreb0HxRrLb336Y6tcziLSfjaV4s1pYuMfUZ-IVZPmh-1OiNCmmI_OApPrqgWKmHOKPppR_btC4Q"
+            src={PROFILE_IMAGE}
           />
         </Link>
       </div>

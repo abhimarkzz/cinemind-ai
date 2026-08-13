@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { movies } from "@/lib/movies";
+import { PosterImage } from "@/components/PosterImage";
 
 type Message = {
   role: "user" | "assistant";
@@ -196,9 +197,10 @@ export default function CopilotPage() {
               href={`/movie/${movie.id}/`}
               className="glass-panel bg-surface-container/40 rounded-xl overflow-hidden border border-white/5 hover:border-primary/30 transition-colors group"
             >
-              <img
+              <PosterImage
                 src={movie.poster}
                 alt={movie.title}
+                title={movie.title}
                 className="w-full aspect-[2/3] object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="p-3">

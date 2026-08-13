@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { WatchlistButton } from "@/components/WatchlistButton";
+import { PosterImage } from "@/components/PosterImage";
 
 type MovieCardProps = {
   id: string;
@@ -34,8 +35,9 @@ export function MovieCard({
         href={link}
         className={`group relative col-span-2 row-span-2 rounded-xl overflow-hidden glass-panel aspect-[4/5] md:aspect-auto md:min-h-[480px] hover:scale-[1.01] transition-transform duration-500 cursor-pointer block ${className}`}
       >
-        <img
+        <PosterImage
           alt={title}
+          title={title}
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           src={poster}
         />
@@ -73,11 +75,11 @@ export function MovieCard({
       className={`group relative aspect-[2/3] rounded-xl overflow-hidden cursor-pointer ${className}`}
     >
       <Link href={link} className="block w-full h-full">
-        <img
+        <PosterImage
           alt={`${title} poster`}
+          title={title}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           src={poster}
-          loading="lazy"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
         {hiddenGem ? (

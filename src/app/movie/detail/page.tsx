@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { MovieActions } from "@/components/MovieActions";
+import { PosterImage } from "@/components/PosterImage";
 import { getApiKey, tmdbImage } from "@/lib/tmdb";
 
 type TmdbMovie = {
@@ -91,10 +92,11 @@ function DetailContent() {
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/40" />
         <div className="relative z-10 px-4 md:px-content-margin py-12 md:py-section-gap w-full max-w-7xl mx-auto flex flex-col md:flex-row gap-stack-lg items-end">
           {poster && (
-            <img
+            <PosterImage
               src={poster}
               alt={movie.title}
-              className="w-40 md:w-64 rounded-xl shadow-2xl border border-white/10 hidden sm:block"
+              title={movie.title}
+              className="w-40 md:w-64 rounded-xl shadow-2xl border border-white/10 hidden sm:block object-cover"
             />
           )}
           <div className="flex-1">

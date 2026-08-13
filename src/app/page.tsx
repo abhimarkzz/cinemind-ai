@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { MovieCard } from "@/components/MovieCard";
+import { PosterImage } from "@/components/PosterImage";
 import { SearchBar } from "@/components/SearchBar";
 import { moods, movies } from "@/lib/movies";
 
@@ -49,9 +50,10 @@ export default function HomePage() {
                 className="flex-shrink-0 w-36 md:w-44 group"
               >
                 <div className="aspect-[2/3] rounded-xl overflow-hidden relative">
-                  <img
+                  <PosterImage
                     src={movie.poster}
                     alt={movie.title}
+                    title={movie.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />

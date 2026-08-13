@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-08-13T04:52:19.389Z",
+  "syncedAt": "2026-08-13T05:04:03.484Z",
   "source": "fallback",
   "movies": [
     {
@@ -14,8 +14,8 @@
         "Drama"
       ],
       "match": 98,
-      "image": "https://image.tmdb.org/t/p/original/628Dep6AxEtDxjZoGP78TSOx7LW.jpg",
-      "poster": "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6CUCUmg5EN0G0.jpg",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuD7UF9_Kw_JVnUO5yCco0YRssCQO89Pla8Z9_q-TtCD-DftZ1esjiXt_KxZmQZqCzIkKOzyKEW6fF0zRO4RwCp3Upv0D4yRKGbGxefKfi6GbnFQvPAgwkpNv3L6e7QW46oNxQg4cYbjLTQUem3nN7vT51wx5lHYj2YRbYG_4bcKhjm5he4FcGTtbIrKPIqM9Y69KRoSzEJpTcoJEg1Gcs7h_zyDuCYRX5mMLHVE0H5WS4EH8fG9uuK8fA",
+      "poster": "https://lh3.googleusercontent.com/aida-public/AB6AXuD7UF9_Kw_JVnUO5yCco0YRssCQO89Pla8Z9_q-TtCD-DftZ1esjiXt_KxZmQZqCzIkKOzyKEW6fF0zRO4RwCp3Upv0D4yRKGbGxefKfi6GbnFQvPAgwkpNv3L6e7QW46oNxQg4cYbjLTQUem3nN7vT51wx5lHYj2YRbYG_4bcKhjm5he4FcGTtbIrKPIqM9Y69KRoSzEJpTcoJEg1Gcs7h_zyDuCYRX5mMLHVE0H5WS4EH8fG9uuK8fA",
       "synopsis": "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
       "director": "Christopher Nolan",
       "aiReason": "Matches your love for deep space exploration",
@@ -34,8 +34,8 @@
         "Adventure"
       ],
       "match": 94,
-      "image": "https://image.tmdb.org/t/p/original/jYr2kWDQV41iGG3FBJ4o0mC1TVf.jpg",
-      "poster": "https://image.tmdb.org/t/p/w500/d5NX3KkBHeMXMI4dG3e7wi1lhAU.jpg",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuBuVYf5FkfM8IWk4M9LAhmbXiib5GakYvt3EHPPfsH-viuy2IPYwiZMRRyzHU03qdYoD03wFV7gKy-yq2W-Yg-d8d-k6SvMJ_-j7t1LIHfnVgtHJhnMUDhP361UobvQ8Otr0YEgOUrfcvt7BxUXypMpu4bvHD_ts02pDl26k1JqZ4ociAtObSd8_1HI3lrooPfXAb6mcrNuaI8k9TDCSE0ClhsbuZZWVgzzrDO8EIP55N8mnfveoWY43A",
+      "poster": "https://lh3.googleusercontent.com/aida-public/AB6AXuBuVYf5FkfM8IWk4M9LAhmbXiib5GakYvt3EHPPfsH-viuy2IPYwiZMRRyzHU03qdYoD03wFV7gKy-yq2W-Yg-d8d-k6SvMJ_-j7t1LIHfnVgtHJhnMUDhP361UobvQ8Otr0YEgOUrfcvt7BxUXypMpu4bvHD_ts02pDl26k1JqZ4ociAtObSd8_1HI3lrooPfXAb6mcrNuaI8k9TDCSE0ClhsbuZZWVgzzrDO8EIP55N8mnfveoWY43A",
       "synopsis": "Paul Atreides leads nomadic tribes in a battle to control the desert planet Arrakis.",
       "director": "Denis Villeneuve",
       "trending": true,
@@ -53,8 +53,8 @@
         "Mystery"
       ],
       "match": 89,
-      "image": "https://image.tmdb.org/t/p/original/enWji9cMGnb5HpEg3R2f1UwbBKw.jpg",
-      "poster": "https://image.tmdb.org/t/p/w500/gajva2Dljws8R5sImeyPM9ewRWN.jpg",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuAiyTDjMWzp0-4ces5zMOC4AVl4xAf9rs1gPdX25AYHuPvjiGb1s9u5vOZ6GF4yGRilJo8EFw-U-_z-CyOfJmn7QorR3ZTLQk8rvvW4bgLaFUGGlFrMfsNdl2JAZ3QTvgDY9XDVIW1oNZwqMUxmgha9DozfGF6Qtn1ifLm3C3ACvKaAu-mMAq8udwjcQWmqQL9iTYwnw4a4ElayRdihrWGh5uEE9s_94goAdNcGJsGp5RE2vtqpELk9Qg",
+      "poster": "https://lh3.googleusercontent.com/aida-public/AB6AXuAiyTDjMWzp0-4ces5zMOC4AVl4xAf9rs1gPdX25AYHuPvjiGb1s9u5vOZ6GF4yGRilJo8EFw-U-_z-CyOfJmn7QorR3ZTLQk8rvvW4bgLaFUGGlFrMfsNdl2JAZ3QTvgDY9XDVIW1oNZwqMUxmgha9DozfGF6Qtn1ifLm3C3ACvKaAu-mMAq8udwjcQWmqQL9iTYwnw4a4ElayRdihrWGh5uEE9s_94goAdNcGJsGp5RE2vtqpELk9Qg",
       "synopsis": "Young blade runner K's discovery leads him to track down former blade runner Rick Deckard.",
       "director": "Denis Villeneuve",
       "trending": true,
@@ -72,8 +72,8 @@
         "Sci-Fi"
       ],
       "match": 85,
-      "image": "https://image.tmdb.org/t/p/original/s3TBrRGB1iav7gFOCNx3hKtGuIq.jpg",
-      "poster": "https://image.tmdb.org/t/p/w500/edv5CWhvXQx0ifYwVFVe8aMjXIm.jpg",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCIfe6pJtYFlC3-KHT2j1qc5BXi_rXRoj9xiXJgdY5raqYwKjFVXjSfSTMWkEjPAr7kbXw-yAPouK6RbX-X1PcvDCLJyVZX1Sgk0SFK98v6JZhI8fuJz2AWjWemXL4oxiKXF2Yy5Rjm4d1C7OfyOPFCnhn2D2BQ0RcBmMFNEpEXQNdmFH2_QaVqTZ8ESixDXIMOumI8Ph6L0TEBwsEZedrH-UwoFsj0QYv8q_iSKfzqgrnMNJxNOiRXyA",
+      "poster": "https://lh3.googleusercontent.com/aida-public/AB6AXuCIfe6pJtYFlC3-KHT2j1qc5BXi_rXRoj9xiXJgdY5raqYwKjFVXjSfSTMWkEjPAr7kbXw-yAPouK6RbX-X1PcvDCLJyVZX1Sgk0SFK98v6JZhI8fuJz2AWjWemXL4oxiKXF2Yy5Rjm4d1C7OfyOPFCnhn2D2BQ0RcBmMFNEpEXQNdmFH2_QaVqTZ8ESixDXIMOumI8Ph6L0TEBwsEZedrH-UwoFsj0QYv8q_iSKfzqgrnMNJxNOiRXyA",
       "synopsis": "A thief who steals corporate secrets through dream-sharing technology is given the inverse task of planting an idea.",
       "director": "Christopher Nolan",
       "trending": false,
@@ -91,8 +91,8 @@
         "Drama"
       ],
       "match": 91,
-      "image": "https://image.tmdb.org/t/p/original/xZFONXj3yT2w9HoTw2P5o0j4O4V.jpg",
-      "poster": "https://image.tmdb.org/t/p/w500/x2FJ7tcl6MmjWzYgU2xL7L1WxR6.jpg",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuDxE6fZGgr5kqHlK5aakH-IIaPYYai66nvmKHA3odC3cAVKW88u1KjCHIVOWIg3RMK28l7Ob5E8ADXAlKHcvPLZbGlPNn7JcbzbLhEPyv1A_MyX-gZVuumOOZDq79NPHh2VHIx2aVC9T5qmM5L5sRNZIGfOx5WiAF4BLQn1inf2p4Cq4udZ9K3AnrK7V4roHT1bCocXDxlTE9cg-RunkNS5RV3a_QgnFhS6jw219clUMy_yFKQorHDeiA",
+      "poster": "https://lh3.googleusercontent.com/aida-public/AB6AXuDxE6fZGgr5kqHlK5aakH-IIaPYYai66nvmKHA3odC3cAVKW88u1KjCHIVOWIg3RMK28l7Ob5E8ADXAlKHcvPLZbGlPNn7JcbzbLhEPyv1A_MyX-gZVuumOOZDq79NPHh2VHIx2aVC9T5qmM5L5sRNZIGfOx5WiAF4BLQn1inf2p4Cq4udZ9K3AnrK7V4roHT1bCocXDxlTE9cg-RunkNS5RV3a_QgnFhS6jw219clUMy_yFKQorHDeiA",
       "synopsis": "A linguist works with the military to communicate with alien lifeforms after twelve mysterious spacecraft appear.",
       "director": "Denis Villeneuve",
       "trending": false,
@@ -110,8 +110,8 @@
         "Thriller"
       ],
       "match": 87,
-      "image": "https://image.tmdb.org/t/p/original/xoXDgWLl24E3ixo8RKhVeeMpM3.jpg",
-      "poster": "https://image.tmdb.org/t/p/w500/bNC7JExvjaRM0QA5Om5sCZ0t1Kk.jpg",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuD0PY148NZstxEnbqL7nFL1TBXnh7SiLxdnfZ5X6CVSGSFiG7P2Zt5YrB1Lzpnxc1QZi8AJj8uCJRN7Wsynh-td25Eg9oc5HZjzabKQcSGabgvnDLzboBhAoHPHtktxfO9UsJ5_AGT5L9rjSPSuQZbWcH2R06pMnznzhwAjFAP5PzpafthWRm6DbPO6gHvj63UveAnV1DITcSlLh8X01ZBl4qF5YEeij2H1OaSfHAMpxCiZa65Jnd41PA",
+      "poster": "https://lh3.googleusercontent.com/aida-public/AB6AXuD0PY148NZstxEnbqL7nFL1TBXnh7SiLxdnfZ5X6CVSGSFiG7P2Zt5YrB1Lzpnxc1QZi8AJj8uCJRN7Wsynh-td25Eg9oc5HZjzabKQcSGabgvnDLzboBhAoHPHtktxfO9UsJ5_AGT5L9rjSPSuQZbWcH2R06pMnznzhwAjFAP5PzpafthWRm6DbPO6gHvj63UveAnV1DITcSlLh8X01ZBl4qF5YEeij2H1OaSfHAMpxCiZa65Jnd41PA",
       "synopsis": "A young programmer is selected to evaluate the human qualities of a highly advanced humanoid A.I.",
       "director": "Alex Garland",
       "trending": false,
@@ -129,8 +129,8 @@
         "Sci-Fi"
       ],
       "match": 88,
-      "image": "https://image.tmdb.org/t/p/original/icmmLn4CWA1tPpCbLHBp0HlwID.jpg",
-      "poster": "https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuDGIX7LZFIFDDmK6LOe7fyhmr8B39CsJ8JQYGWqLaYJc_NOWU6qYlpwKs5WRir_lauRx3fRZesqjIPmDhYqod7W2jAv3up7FeP8cyFSePH7eFUZJbkOwVMphWt33DBLOw2ym4P9PwyGaDv5pVNk0dNP8eZ5CxA40zpgQfOHMdkXT7XZnVQEjhWOi1yFu4huLRx4JomsVViOwHdcyT3YCZjWBevJifsP2dHKvUU1hR-XzL8lVNGw_DDARQ",
+      "poster": "https://lh3.googleusercontent.com/aida-public/AB6AXuDGIX7LZFIFDDmK6LOe7fyhmr8B39CsJ8JQYGWqLaYJc_NOWU6qYlpwKs5WRir_lauRx3fRZesqjIPmDhYqod7W2jAv3up7FeP8cyFSePH7eFUZJbkOwVMphWt33DBLOw2ym4P9PwyGaDv5pVNk0dNP8eZ5CxA40zpgQfOHMdkXT7XZnVQEjhWOi1yFu4huLRx4JomsVViOwHdcyT3YCZjWBevJifsP2dHKvUU1hR-XzL8lVNGw_DDARQ",
       "synopsis": "A computer hacker learns about the true nature of his reality and his role in the war against its controllers.",
       "director": "Lana & Lilly Wachowski",
       "trending": true,
@@ -148,8 +148,8 @@
         "Drama"
       ],
       "match": 82,
-      "image": "https://image.tmdb.org/t/p/original/7hSkQsaj0e4Bn7hH2JDyz8zz8G9.jpg",
-      "poster": "https://image.tmdb.org/t/p/w500/uQp2mi7S14wP76MLmadag7z0TxI.jpg",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuD13btCbL_2dP8yYMAoqoGBqA8L2kMLEFgwjtj6jDSweEeUqaj-KkZD2MBh9ie8cA3Cd8LwdnwS3HYHD3RZlFEKpopFagY4EpM7U8xFIwYf_K6FdUoa3W_3ltBsLD3ewpq0X_3LwZtJID4klRTJ44U2wZKjZWWEgqOU6fWg7PRUM54e-o2NtFyoK7GMuXYlGyepuQjleL4UP4Bsfj0XOejAvrivGghi7IYuzgsRtuKgQf7CZzeY5b8ZjQ",
+      "poster": "https://lh3.googleusercontent.com/aida-public/AB6AXuD13btCbL_2dP8yYMAoqoGBqA8L2kMLEFgwjtj6jDSweEeUqaj-KkZD2MBh9ie8cA3Cd8LwdnwS3HYHD3RZlFEKpopFagY4EpM7U8xFIwYf_K6FdUoa3W_3ltBsLD3ewpq0X_3LwZtJID4klRTJ44U2wZKjZWWEgqOU6fWg7PRUM54e-o2NtFyoK7GMuXYlGyepuQjleL4UP4Bsfj0XOejAvrivGghi7IYuzgsRtuKgQf7CZzeY5b8ZjQ",
       "synopsis": "Two astronauts work together to survive after an accident leaves them adrift in space.",
       "director": "Alfonso Cuarón",
       "trending": false,
@@ -167,8 +167,8 @@
         "Adventure"
       ],
       "match": 96,
-      "image": "https://image.tmdb.org/t/p/original/xOMo8BRK7PfeJv9JC4ua5zXPebG.jpg",
-      "poster": "https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlFzZR86Iz6CaUq.jpg",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuD7UF9_Kw_JVnUO5yCco0YRssCQO89Pla8Z9_q-TtCD-DftZ1esjiXt_KxZmQZqCzIkKOzyKEW6fF0zRO4RwCp3Upv0D4yRKGbGxefKfi6GbnFQvPAgwkpNv3L6e7QW46oNxQg4cYbjLTQUem3nN7vT51wx5lHYj2YRbYG_4bcKhjm5he4FcGTtbIrKPIqM9Y69KRoSzEJpTcoJEg1Gcs7h_zyDuCYRX5mMLHVE0H5WS4EH8fG9uuK8fA",
+      "poster": "https://lh3.googleusercontent.com/aida-public/AB6AXuBuVYf5FkfM8IWk4M9LAhmbXiib5GakYvt3EHPPfsH-viuy2IPYwiZMRRyzHU03qdYoD03wFV7gKy-yq2W-Yg-d8d-k6SvMJ_-j7t1LIHfnVgtHJhnMUDhP361UobvQ8Otr0YEgOUrfcvt7BxUXypMpu4bvHD_ts02pDl26k1JqZ4ociAtObSd8_1HI3lrooPfXAb6mcrNuaI8k9TDCSE0ClhsbuZZWVgzzrDO8EIP55N8mnfveoWY43A",
       "synopsis": "Paul Atreides unites with Chani and the Fremen while seeking revenge against those who destroyed his family.",
       "director": "Denis Villeneuve",
       "trending": true,
@@ -186,8 +186,8 @@
         "Mystery"
       ],
       "match": 84,
-      "image": "https://image.tmdb.org/t/p/original/kGzFbGhp99zva6oZdfWz03Y25c.jpg",
-      "poster": "https://image.tmdb.org/t/p/w500/63N9uy8II9MHA2DEm3QJ4M2KX3Q.jpg",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuAiyTDjMWzp0-4ces5zMOC4AVl4xAf9rs1gPdX25AYHuPvjiGb1s9u5vOZ6GF4yGRilJo8EFw-U-_z-CyOfJmn7QorR3ZTLQk8rvvW4bgLaFUGGlFrMfsNdl2JAZ3QTvgDY9XDVIW1oNZwqMUxmgha9DozfGF6Qtn1ifLm3C3ACvKaAu-mMAq8udwjcQWmqQL9iTYwnw4a4ElayRdihrWGh5uEE9s_94goAdNcGJsGp5RE2vtqpELk9Qg",
+      "poster": "https://lh3.googleusercontent.com/aida-public/AB6AXuAiyTDjMWzp0-4ces5zMOC4AVl4xAf9rs1gPdX25AYHuPvjiGb1s9u5vOZ6GF4yGRilJo8EFw-U-_z-CyOfJmn7QorR3ZTLQk8rvvW4bgLaFUGGlFrMfsNdl2JAZ3QTvgDY9XDVIW1oNZwqMUxmgha9DozfGF6Qtn1ifLm3C3ACvKaAu-mMAq8udwjcQWmqQL9iTYwnw4a4ElayRdihrWGh5uEE9s_94goAdNcGJsGp5RE2vtqpELk9Qg",
       "synopsis": "A blade runner must pursue and terminate four replicants who stole a ship in space and have returned to Earth.",
       "director": "Ridley Scott",
       "trending": false,
@@ -205,8 +205,8 @@
         "Thriller"
       ],
       "match": 86,
-      "image": "https://image.tmdb.org/t/p/original/amrudD8MDescK1CsXsYFqHaP2iu.jpg",
-      "poster": "https://image.tmdb.org/t/p/w500/vfrQkZPIxq6Kba77q6RxOcMCTqb.jpg",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuDxE6fZGgr5kqHlK5aakH-IIaPYYai66nvmKHA3odC3cAVKW88u1KjCHIVOWIg3RMK28l7Ob5E8ADXAlKHcvPLZbGlPNn7JcbzbLhEPyv1A_MyX-gZVuumOOZDq79NPHh2VHIx2aVC9T5qmM5L5sRNZIGfOx5WiAF4BLQn1inf2p4Cq4udZ9K3AnrK7V4roHT1bCocXDxlTE9cg-RunkNS5RV3a_QgnFhS6jw219clUMy_yFKQorHDeiA",
+      "poster": "https://lh3.googleusercontent.com/aida-public/AB6AXuD0PY148NZstxEnbqL7nFL1TBXnh7SiLxdnfZ5X6CVSGSFiG7P2Zt5YrB1Lzpnxc1QZi8AJj8uCJRN7Wsynh-td25Eg9oc5HZjzabKQcSGabgvnDLzboBhAoHPHtktxfO9UsJ5_AGT5L9rjSPSuQZbWcH2R06pMnznzhwAjFAP5PzpafthWRm6DbPO6gHvj63UveAnV1DITcSlLh8X01ZBl4qF5YEeij2H1OaSfHAMpxCiZa65Jnd41PA",
       "synopsis": "The crew of a commercial spacecraft encounters a deadly lifeform after investigating an unknown transmission.",
       "director": "Ridley Scott",
       "trending": false,
@@ -224,8 +224,8 @@
         "Mystery"
       ],
       "match": 90,
-      "image": "https://image.tmdb.org/t/p/original/xwrvahgcGz2irM1778xNxzC1T2q.jpg",
-      "poster": "https://image.tmdb.org/t/p/w500/6SfS5-50IP0d11OcXj2_Bsq0gJc.jpg",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuD7UF9_Kw_JVnUO5yCco0YRssCQO89Pla8Z9_q-TtCD-DftZ1esjiXt_KxZmQZqCzIkKOzyKEW6fF0zRO4RwCp3Upv0D4yRKGbGxefKfi6GbnFQvPAgwkpNv3L6e7QW46oNxQg4cYbjLTQUem3nN7vT51wx5lHYj2YRbYG_4bcKhjm5he4FcGTtbIrKPIqM9Y69KRoSzEJpTcoJEg1Gcs7h_zyDuCYRX5mMLHVE0H5WS4EH8fG9uuK8fA",
+      "poster": "https://lh3.googleusercontent.com/aida-public/AB6AXuD7UF9_Kw_JVnUO5yCco0YRssCQO89Pla8Z9_q-TtCD-DftZ1esjiXt_KxZmQZqCzIkKOzyKEW6fF0zRO4RwCp3Upv0D4yRKGbGxefKfi6GbnFQvPAgwkpNv3L6e7QW46oNxQg4cYbjLTQUem3nN7vT51wx5lHYj2YRbYG_4bcKhjm5he4FcGTtbIrKPIqM9Y69KRoSzEJpTcoJEg1Gcs7h_zyDuCYRX5mMLHVE0H5WS4EH8fG9uuK8fA",
       "synopsis": "Humanity finds a mysterious object buried beneath the lunar surface and sets off to find its origins.",
       "director": "Stanley Kubrick",
       "trending": false,
